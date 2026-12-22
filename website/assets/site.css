@@ -55,7 +55,7 @@ nav a,.brand,footer a {text-decoration:none;font-weight:700;color:var(--ink)}
 .hero .wrap {padding-block:clamp(62px,5.15vw,86px) clamp(65px,5.45vw,95px)}
 .eyebrow {color:#214474;font-size:14px;gap:14px;line-height:1.4;font-weight:750}
 .eyebrow span {gap:8px}
-.eyebrow .icon {color:var(--blue);width:18px;height:18px}
+.eyebrow .icon {width:20px;height:20px}
 .eyebrow i {height:14px;border-left:1px solid #acbfd6}
 .eyebrow a {color:#254976;text-decoration:none}
 .eyebrow a:hover {color:var(--blue);text-decoration:underline}
