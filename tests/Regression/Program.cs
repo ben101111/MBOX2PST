@@ -76,6 +76,7 @@ if (args.FirstOrDefault() == "bench")
         files = result.Files.Length
     }));
     Assert(result.Converted == count && result.Failed == 0 && result.Files.Sum(f => f.Count) == count, "Stress Bilanz");
+    Assert(result.Files.All(x => x.Bytes <= 1024L * 1024 * 1024), "Zielgröße je Teil eingehalten");
     return;
 }
 if (args.FirstOrDefault() is "export" or "crash" or "resume")
@@ -160,6 +161,19 @@ var compound = head + "Content-Type: multipart/mixed; boundary=z0\r\n\r\n";
 string attachment = "--z0\r\nContent-Disposition: attachment; filename=\"gleich.bin\"\r\nContent-Type: application/octet-stream\r\nContent-Transfer-Encoding: base64\r\n\r\nAQID\r\n";
 var many = Case(compound + string.Concat(Enumerable.Repeat(attachment, 100)) + "--z0--\r\n\r\n");
 Assert(many.Converted == 1 && File.ReadAllText(Path.Combine(many.Directory, "Integritaet.json")).Contains("\"Attachments\": 100"), "T016 T069 100 gleichnamige Anlagen");
+// Small attachment subnodes can cost far more than the source bytes. Include duplicate and
+// defective neighbours so that a resize must reproduce the same decisions exactly once.
+var hardSplit = Path.Combine(area, "Anlagen");
+var packs = Enumerable.Range(1, 18).Select(i => compound.Replace("Nachricht", $"Nachricht {i}")
+    + string.Concat(Enumerable.Repeat(attachment, 100)) + "--z0--\r\n\r\n").ToList();
+File.WriteAllText(hardSplit, string.Concat(packs) + packs[0] + compound + attachment);
+var bulky = Migration.Analyze([hardSplit]);
+var bulkyResult = Run(bulky, Options(bulky) with { MaxMiB = 1, Deduplicate = true, SaveErrors = true });
+Migration.Verify(bulkyResult.Directory);
+Assert(bulkyResult.Converted == 18 && bulkyResult.Excluded == 1 && bulkyResult.Failed == 1
+    && File.ReadLines(Path.Combine(bulkyResult.Directory, "Nachrichten.jsonl")).Count() == 20
+    && Directory.GetFiles(bulkyResult.Directory, "*.raw", SearchOption.AllDirectories).Length == 1
+    && bulkyResult.Files.Length > 1 && bulkyResult.Files.All(f => f.Bytes <= 1048576), "T035 Nachteilung trotz Dubletten und Fehlerbereich");
 var empty = Case("");
 Assert(empty.Files.Single().Count == 0, "T005 Leere PST");
 Console.WriteLine("EMPTY=" + Path.Combine(empty.Directory, empty.Files[0].Name));

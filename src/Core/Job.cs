@@ -285,22 +285,28 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
         {
             token.ThrowIfCancellationRequested();
             var pos = JsonSerializer.Deserialize<Position>(line) ?? throw new InvalidDataException();
-            long cost = pos.Length * 2 + 4096;
+            // Text may expand to UTF-16. Budget for block padding, tables, headers and the B-trees.
+            long cost = pos.Length * 9 / 4 + 6144;
             if (batch.Count > 0 && (estimate + cost > o.MaxMiB * (long)MiB || batch.Count >= 10000))
             {
-                WritePart(group, batch, ++part);
+                WritePart(group, batch, ref part);
                 batch.Clear();
                 estimate = 300000;
             }
             estimate += cost;
             batch.Add(pos);
         }
-        if (batch.Count != 0 || part == 0) WritePart(group, batch, ++part);
+        if (batch.Count != 0 || part == 0) WritePart(group, batch, ref part);
         if (index != null) File.Delete(index);
     }
 
-    void WritePart(Group group, List<Position> batch, int part)
+    void WritePart(Group group, List<Position> batch, ref int part)
     {
+        ledger.Flush();
+        long start = ledger.BaseStream.Position;
+        var counters = (bytes, converted, withWarnings, attachments, failed, excluded);
+        var added = new List<string>();
+        part++;
         currentFile = group.Name(part);
         var path = Path.Combine(work, currentFile + ".partial");
         HashSet<string> paths = part == 1 ? new(group.Folders) : [];
@@ -341,7 +347,7 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
                     paths.Add(p.Folder);
                     var digest = Capture(message);
                     writer.AddMessage(writer.GetOrCreateFolder(p.Folder, "IPF.Note"), message);
-                    if (o.Deduplicate) dupes.Add(key, p.Id);
+                    if (o.Deduplicate) { dupes.Add(key, p.Id); added.Add(key); }
                     expected.Add(p.Id, new(p.Folder, digest));
                     converted++;
                     attachments += message.Attachments.Count;
@@ -360,6 +366,28 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
             file.Flush(true);
         }
         var length = new FileInfo(path).Length;
+        if (length > (long)o.MaxMiB * MiB && expected.Count > 1)
+        {
+            // Nothing has been published. Roll back this attempt, including its exclusion decisions.
+            // Each recursive call has fewer records, even with highly skewed attachment sizes.
+            File.Delete(path);
+            foreach (var key in added) dupes.Remove(key);
+            if (o.SaveErrors)
+                foreach (var p in batch)
+                {
+                    var raw = Path.Combine(work, "Wiederherstellung", p.Id + ".raw");
+                    if (temporary.Remove(raw)) File.Delete(raw);
+                }
+            ledger.Flush();
+            ledger.BaseStream.SetLength(start);
+            ledger.BaseStream.Position = start;
+            (bytes, converted, withWarnings, attachments, failed, excluded) = counters;
+            part--;
+            int cut = batch.Count / 2;
+            WritePart(group, batch.GetRange(0, cut), ref part);
+            WritePart(group, batch.GetRange(cut, batch.Count - cut), ref part);
+            return;
+        }
         if (length > (long)o.MaxMiB * MiB) warnings.Add($"{currentFile} überschreitet die Zielgröße durch unteilbare Inhalte oder Verwaltungsdaten ({length:N0} Byte).");
         checks.Start();
         Tick("Prüfung", 0, expected.Count, true);
