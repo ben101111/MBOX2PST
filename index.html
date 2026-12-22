@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{% capture homepage %}{% include_relative website/index.html %}{% endcapture %}{{ homepage | replace: '"assets/', '"website/assets/' }}
