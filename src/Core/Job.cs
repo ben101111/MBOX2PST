@@ -1,3 +1,4 @@
+using static MboxPst.Localization;
 using System.Diagnostics;
 using System.Security.AccessControl;
 using System.Security.Cryptography;
@@ -41,13 +42,13 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
 
     static void PrivateFolder(string path)
     {
-        if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException("Windows 11 x64 erforderlich.");
+        if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException(T("Windows 11 x64 is required.", "Windows 11 x64 erforderlich."));
         var acl = new DirectorySecurity();
         acl.SetAccessRuleProtection(true, false);
         using var identity = WindowsIdentity.GetCurrent();
         acl.AddAccessRule(new FileSystemAccessRule(identity.User!, FileSystemRights.FullControl,
             InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
-        if (Directory.Exists(path)) throw new IOException("Auftragsverzeichnis bereits vorhanden.");
+        if (Directory.Exists(path)) throw new IOException(T("The job directory already exists.", "Auftragsverzeichnis bereits vorhanden."));
         new DirectoryInfo(path).Create(acl);
     }
 
@@ -91,7 +92,7 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
         locked?.Dispose();
         var source = analysis.Mailboxes[box];
         locked = OpenSource(source.Box);
-        if (Hash(locked, token) != source.Sha256) throw new IOException("Quelle vor dem Schreiben verändert – " + source.Box.Path);
+        if (Hash(locked, token) != source.Sha256) throw new IOException(T("Source changed before writing – ", "Quelle vor dem Schreiben verändert – ") + source.Box.Path);
         lockedBox = box;
         return locked;
     }
@@ -103,8 +104,8 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
             (int)Math.Min(int.MaxValue, warnings.Count + withWarnings), (int)Math.Min(int.MaxValue, failed));
         if (!gate.IsSet)
         {
-            State("Pausiert");
-            progress?.Report(Snapshot("Pausiert"));
+            State(T("Paused", "Pausiert"));
+            progress?.Report(Snapshot(T("Paused", "Pausiert")));
             gate.Wait(token);
             phase = "";
         }
@@ -121,20 +122,20 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
         warnings.AddRange(plan.Warnings);
         var selected = Selected(analysis, o);
         root = Path.Combine(Path.GetFullPath(o.OutputFolder), id);
-        work = Path.Combine(root, "Unvollständig");
-        result = Path.Combine(root, "Ergebnis");
+        work = Path.Combine(root, OutputNames.Incomplete);
+        result = Path.Combine(root, OutputNames.ResultDirectory);
         PrivateFolder(root);
         Directory.CreateDirectory(work);
-        var jobFile = Path.Combine(root, "Auftrag.json");
+        var jobFile = Path.Combine(root, OutputNames.JobFile);
         var ticket = new Ticket(1, id, analysis.Mailboxes.Select(m => m.Box.Source).Distinct(Names).ToArray(), o,
-            selected.ToDictionary(x => x.Box.Path, x => x.Sha256 + "|" + x.Folder));
+            selected.ToDictionary(x => x.Box.Path, x => x.Sha256 + "|" + x.Folder), LanguageCode, analysis.FallbackAccount);
         using (var f = File.Open(jobFile, FileMode.CreateNew, FileAccess.Write))
         { JsonSerializer.Serialize(f, Ticket.Seal(ticket), Pretty); f.Flush(true); }
-        using var running = new FileStream(Path.Combine(root, "Aktiv.lock"), FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 4096, FileOptions.DeleteOnClose);
+        using var running = new FileStream(Path.Combine(root, T("Active.lock", "Aktiv.lock")), FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 4096, FileOptions.DeleteOnClose);
         try
         {
-            State("Erstellt");
-            var log = Path.Combine(work, "Nachrichten.jsonl");
+            State(T("Created", "Erstellt"));
+            var log = Path.Combine(work, OutputNames.MessagesLog);
             temporary.Add(log);
             using (ledger = new StreamWriter(log, false, Encoding.UTF8, 65536))
             {
@@ -143,33 +144,33 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
                 ledger.Flush();
             }
             if (converted + failed + excluded != total || files.Sum(x => x.Count) != converted)
-                throw new InvalidDataException("Abweichende Nachrichtenbilanz. Keine Freigabe.");
+                throw new InvalidDataException(T("Message totals do not match. Results were withheld.", "Abweichende Nachrichtenbilanz. Keine Freigabe."));
             currentFile = "";
             foreach (var b in selected)
             {
                 currentFolder = b.Folder;
-                Tick("Abschluss", converted + failed + excluded, total);
+                Tick(T("Finalizing", "Abschluss"), converted + failed + excluded, total);
                 if (b.Box.IsVirtual) continue;
                 using var f = OpenSource(b.Box);
-                if (Hash(f, token) != b.Sha256) throw new IOException($"Quelle während des Auftrags geändert – {b.Box.Path}");
+                if (Hash(f, token) != b.Sha256) throw new IOException(T("Source changed during conversion – ", "Quelle während des Auftrags geändert – ") + b.Box.Path);
             }
-            var status = failed > 0 ? "Unvollständig" : warnings.Count > 0 || withWarnings > 0 || converted == 0 ? "Mit Warnungen" : "Abgeschlossen";
-            if (converted == 0) warnings.Add("Keine Nachricht übertragen. Auswahl, Filter und Fehler prüfen.");
+            var status = failed > 0 ? OutputNames.Incomplete : warnings.Count > 0 || withWarnings > 0 || converted == 0 ? OutputNames.WithWarnings : OutputNames.Completed;
+            if (converted == 0) warnings.Add(T("No messages were converted. Check your selection, filters and errors.", "Keine Nachricht übertragen. Auswahl, Filter und Fehler prüfen."));
             var outcome = new JobResult(status, result, files.ToArray(), converted, withWarnings, excluded, failed, warnings.ToArray(), watch.Elapsed);
             var manifest = new Manifest(1, id, o.Verification.ToString(), outcome.Files, FileHash(log, token), total, converted, withWarnings, failed, excluded, attachments);
             foreach (var f in files)
             {
                 var temp = Path.Combine(work, f.Name + ".partial");
-                if (FileHash(temp, token) != f.Sha256) throw new InvalidDataException($"Ausgabedatei verändert – {f.Name}");
+                if (FileHash(temp, token) != f.Sha256) throw new InvalidDataException(T("Output file changed – ", "Ausgabedatei verändert – ") + f.Name);
                 File.Move(temp, Path.Combine(work, f.Name));
                 temporary.Add(Path.Combine(work, f.Name));
             }
             outcome = outcome with { Elapsed = watch.Elapsed };
-            foreach (var name in new[] { "Bericht.html", "Bericht.json", "Ordner.csv", "Nachrichten.csv", "Integritaet.json" })
+            foreach (var name in new[] { OutputNames.ReportHtml, OutputNames.ReportJson, OutputNames.FoldersCsv, OutputNames.MessagesCsv, OutputNames.Integrity })
                 temporary.Add(Path.Combine(work, name));
             for (int i = 1; i <= (files.Count + 498) / 499; i++) temporary.Add(Path.Combine(work, $"Purview-{i:D3}.csv"));
             Report.Write(work, manifest, outcome, analysis, folders, o, checks.Elapsed, token);
-            Tick("Abschluss", total, total, true);
+            Tick(T("Finalizing", "Abschluss"), total, total, true);
             Directory.Move(work, result);
             temporary.Clear();
             State(status);
@@ -177,7 +178,7 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
         }
         catch (Exception ex)
         {
-            try { State(ex is OperationCanceledException ? "Unterbrochen" : "Fehlgeschlagen", ex.Message); }
+            try { State(ex is OperationCanceledException ? T("Interrupted", "Unterbrochen") : T("Failed", "Fehlgeschlagen"), ex.Message); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* Keep the original error and durable ticket. */ }
             throw;
         }
@@ -201,30 +202,30 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
                 var b = analysis.Mailboxes[i];
                 currentFolder = folders[i] = names.Map(b.Box.Segments);
                 bool selected = chosen.Contains(b.Box.Path);
-                Tick("Planung", planned, total, true);
+                Tick(T("Planning", "Planung"), planned, total, true);
                 if (selected && (b.Count == 0 || o.Split != SplitMode.Year))
                     groups.Get(b, b.FirstUtc?.Year).Folders.Add(currentFolder);
                 if (b.Box.IsVirtual) continue;
                 using var input = OpenSource(b.Box);
-                if (Hash(input, token) != b.Sha256) throw new IOException($"Quelle seit Analyse geändert – {b.Box.Path}");
+                if (Hash(input, token) != b.Sha256) throw new IOException(T("Source changed since analysis – ", "Quelle seit Analyse geändert – ") + b.Box.Path);
                 long count = 0;
                 foreach (var r in MboxScanner.Scan(input, token))
                 {
                     count++; planned++;
-                    Tick("Planung", planned, total);
+                    Tick(T("Planning", "Planung"), planned, total);
                     var p = new Position(i, r.Offset, r.Length, r.Padding, r.LengthDelimited, r.Envelope, r.Warning, currentFolder);
-                    if (!selected) { Skip(p, "Ordner abgewählt."); continue; }
+                    if (!selected) { Skip(p, T("Folder not selected.", "Ordner abgewählt.")); continue; }
                     if (r.Error != null) { Failure(p, r.Error, input); continue; }
                     try
                     {
                         var h = Header(input, r);
                         bool deleted = (Mapping.Status(h) & 0x200008) != 0;
-                        if (deleted && !o.RecoverDeleted) { Skip(p, "Interne Löschmarkierung."); continue; }
+                        if (deleted && !o.RecoverDeleted) { Skip(p, T("Marked as deleted.", "Interne Löschmarkierung.")); continue; }
                         var sent = Mapping.Dates(h, r.Envelope, []).Sent;
-                        if (sent?.Date < o.From?.Date || sent?.Date > o.To?.Date) { Skip(p, "Außerhalb des Zeitraums."); continue; }
-                        if (sent == null) throw new InvalidDataException("Kein rekonstruierbarer Zeitstempel.");
-                        if (r.Length > MaxRecord) throw new InvalidDataException("Nachricht über 192 MiB. Separat verarbeiten.");
-                        if (deleted) p = p with { Folder = "Wiederhergestellt/" + currentFolder, Warning = Join(p.Warning, "Intern gelöscht, gezielt wiederhergestellt.") };
+                        if (sent?.Date < o.From?.Date || sent?.Date > o.To?.Date) { Skip(p, T("Outside the date range.", "Außerhalb des Zeitraums.")); continue; }
+                        if (sent == null) throw new InvalidDataException(T("Could not recover a timestamp.", "Kein rekonstruierbarer Zeitstempel."));
+                        if (r.Length > MaxRecord) throw new InvalidDataException(T("Message exceeds 192 MiB. Process it separately.", "Nachricht über 192 MiB. Separat verarbeiten."));
+                        if (deleted) p = p with { Folder = OutputNames.RecoveredFolder + "/" + currentFolder, Warning = Join(p.Warning, T("Recovered a message marked as deleted.", "Intern gelöscht, gezielt wiederhergestellt.")) };
                         var group = groups.Get(b, sent.Value.Year);
                         group.Folders.Add(p.Folder);
                         if (!open.TryGetValue(group, out var spool))
@@ -238,11 +239,11 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
                     }
                     catch (Exception ex) when (IsBadMail(ex)) { Failure(p, ex.Message, input); }
                 }
-                if (count != b.Count) throw new InvalidDataException("Anzahl seit Analyse geändert – " + currentFolder);
+                if (count != b.Count) throw new InvalidDataException(T("Message count changed since analysis – ", "Anzahl seit Analyse geändert – ") + currentFolder);
             }
         }
         finally { foreach (var writer in open.Values) writer.Dispose(); }
-        if (planned != total) throw new InvalidDataException("Quellbilanz fehlerhaft.");
+        if (planned != total) throw new InvalidDataException(T("Source message totals do not match.", "Quellbilanz fehlerhaft."));
     }
 
     void Record(Position p, string? file, string status, string? note, string? hash = null, Digest? checksums = null)
@@ -252,14 +253,14 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
     void Skip(Position p, string reason)
     {
         excluded++;
-        Record(p, null, "Ausgeschlossen", reason);
+        Record(p, null, T("Excluded", "Ausgeschlossen"), reason);
     }
     void Failure(Position p, string reason, Stream input)
     {
         failed++;
         if (o.SaveErrors)
         {
-            string dir = Directory.CreateDirectory(Path.Combine(work, "Wiederherstellung")).FullName;
+            string dir = Directory.CreateDirectory(Path.Combine(work, OutputNames.RecoveryDirectory)).FullName;
             using var output = new FileStream(Path.Combine(dir, p.Id + ".raw"), FileMode.CreateNew, FileAccess.Write);
             temporary.Add(output.Name);
             input.Position = p.Offset;
@@ -272,7 +273,7 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
                 output.Write(buffer, 0, n); left -= n;
             }
         }
-        Record(p, null, "Fehler", Join("E301", reason, p.Warning));
+        Record(p, null, T("Error", "Fehler"), Join("E301", reason, p.Warning));
     }
 
     void WriteGroup(Group group)
@@ -311,7 +312,7 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
         var path = Path.Combine(work, currentFile + ".partial");
         HashSet<string> paths = part == 1 ? new(group.Folders) : [];
         var expected = new Dictionary<string, Expected>();
-        Tick("Konvertierung", converted + excluded + failed, total, true);
+        Tick(T("Conversion", "Konvertierung"), converted + excluded + failed, total, true);
         using (var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 65536))
         using (var output = new PstOutputStream(file, true))
         {
@@ -325,23 +326,23 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
                 foreach (var p in box)
                 {
                     currentFolder = p.Folder;
-                    Tick("Konvertierung", converted + excluded + failed, total);
+                    Tick(T("Conversion", "Konvertierung"), converted + excluded + failed, total);
                     var raw = MboxScanner.Read(f, p.Record);
                     bytes += p.Length;
                     var hash = Convert.ToHexString(SHA256.HashData(raw));
                     string key = p.Box + ":" + hash;
-                    if (o.Deduplicate && dupes.TryGetValue(key, out var previous)) { Skip(p, "Bytegleiche MIME-Nachricht wie " + previous); continue; }
+                    if (o.Deduplicate && dupes.TryGetValue(key, out var previous)) { Skip(p, T("Byte-for-byte duplicate of MIME message ", "Bytegleiche MIME-Nachricht wie ") + previous); continue; }
                     MessageItem message;
                     string note;
                     try
                     {
                         using var m = Mapping.Parse(raw);
                         var deleted = (Mapping.Status(m.Headers) & 0x200008) != 0;
-                        if (deleted && (!o.RecoverDeleted || !p.Folder.StartsWith("Wiederhergestellt/", StringComparison.Ordinal)))
-                            throw new InvalidDataException("Widersprüchliche interne Löschmarkierung.");
+                        if (deleted && (!o.RecoverDeleted || !p.Folder.StartsWith(OutputNames.RecoveredFolder + "/", StringComparison.Ordinal)))
+                            throw new InvalidDataException(T("Conflicting deletion flags.", "Widersprüchliche interne Löschmarkierung."));
                         var segments = analysis.Mailboxes[p.Box].Box.Segments;
                         message = Mapping.Convert(m, segments.Length == 2 ? segments[1] : "", p.Envelope, raw, p.Id, out note);
-                        note = Join(p.Warning, note, p.Length > 150_000_000 ? "Importgröße für Exchange Online prüfen." : null);
+                        note = Join(p.Warning, note, p.Length > 150_000_000 ? T("Check Exchange Online import size limits.", "Importgröße für Exchange Online prüfen.") : null);
                     }
                     catch (Exception ex) when (IsBadMail(ex)) { Failure(p, ex.Message, f); continue; }
                     paths.Add(p.Folder);
@@ -352,14 +353,14 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
                     converted++;
                     attachments += message.Attachments.Count;
                     if (note.Length > 0) withWarnings++;
-                    Record(p, currentFile, note.Length == 0 ? "Übernommen" : "Abweichung", note, hash, digest);
+                    Record(p, currentFile, note.Length == 0 ? T("Converted", "Übernommen") : T("Difference", "Abweichung"), note, hash, digest);
                 }
             }
             if (expected.Count == 0)
             {
                 // In 1.3.0 an entirely empty name map prevents libpff from opening an otherwise empty store.
                 var registry = typeof(StoreWriter).GetField("_named", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                    ?.GetValue(writer) as NamedPropertyRegistry ?? throw new InvalidOperationException("Registrierung leerer PST nicht verfügbar.");
+                    ?.GetValue(writer) as NamedPropertyRegistry ?? throw new InvalidOperationException(T("Cannot initialize the named property registry for an empty PST.", "Registrierung leerer PST nicht verfügbar."));
                 registry.Resolve(NamedProperty.String(Mapping.Set, "MboxPstSource", PstBuilder.Ltp.PropertyType.String, []));
             }
             writer.Complete();
@@ -375,7 +376,7 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
             if (o.SaveErrors)
                 foreach (var p in batch)
                 {
-                    var raw = Path.Combine(work, "Wiederherstellung", p.Id + ".raw");
+                    var raw = Path.Combine(work, OutputNames.RecoveryDirectory, p.Id + ".raw");
                     if (temporary.Remove(raw)) File.Delete(raw);
                 }
             ledger.Flush();
@@ -388,10 +389,10 @@ internal sealed class Job(Analysis analysis, JobOptions o, IProgress<JobProgress
             WritePart(group, batch.GetRange(cut, batch.Count - cut), ref part);
             return;
         }
-        if (length > (long)o.MaxMiB * MiB) warnings.Add($"{currentFile} überschreitet die Zielgröße durch unteilbare Inhalte oder Verwaltungsdaten ({length:N0} Byte).");
+        if (length > (long)o.MaxMiB * MiB) warnings.Add(IsGerman ? $"{currentFile} überschreitet die Zielgröße durch unteilbare Inhalte oder Verwaltungsdaten ({length:N0} Byte)." : $"{currentFile} exceeds the target size due to indivisible content or overhead ({length:N0} bytes).");
         checks.Start();
-        Tick("Prüfung", 0, expected.Count, true);
-        Read(path, expected, paths, o.Verification, n => Tick("Prüfung", n, expected.Count, n == expected.Count), expected.Count);
+        Tick(T("Verification", "Prüfung"), 0, expected.Count, true);
+        Read(path, expected, paths, o.Verification, n => Tick(T("Verification", "Prüfung"), n, expected.Count, n == expected.Count), expected.Count);
         files.Add(new(currentFile, length, expected.Count, FileHash(path, token)));
         checks.Stop();
         ledger.Flush();

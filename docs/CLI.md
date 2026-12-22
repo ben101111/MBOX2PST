@@ -1,6 +1,8 @@
-# MBOX2PST.Cli 0.8.0 für Windows 11 x64
+# MBOX2PST.Cli 0.9.0 für Windows 11 x64
 
 Die Konsolenanwendung im Programmordner nutzt denselben Konvertierungskern wie die Desktopversion. Sie arbeitet lokal und startet bei `convert` ohne Rückfrage. Zuerst Thunderbird vollständig synchronisieren, schließen und eine Sicherung erstellen. Ein lokales, geschütztes NTFS-Ziel außerhalb aller Quellen wählen. Die praktische Freigabe mit klassischem Outlook steht aus.
+
+Die Standardsprache ist Englisch, unabhängig von der Desktop-Auswahl. `--language de` behält deutsche Meldungen, Statuswerte und Dateinamen bei. Englisch verwendet z. B. `Archive_001.pst`, `Job.json`, `Result` und `Report.html`. Die Datumsangaben bleiben im Format `JJJJ-MM-TT`.
 
 ## Erster Durchlauf in PowerShell
 
@@ -10,9 +12,9 @@ Im Verzeichnis der Anwendung ausführen. Die Pfade in den ersten drei Zeilen anp
 $cli = '.\MBOX2PST.Cli.exe'
 $quellen = @('C:\Migration\Profil', 'D:\Sicherung\Archiv.mbox')
 $ziel = 'C:\PST'
-& $cli --help
-& $cli analyze @quellen
-& $cli plan @quellen --output $ziel --split account
+& $cli --language de --help
+& $cli --language de analyze @quellen
+& $cli --language de plan @quellen --output $ziel --split account
 ```
 
 Die Analyse listet logische Pfade, Stückzahlen, Bytegrößen und Quelldateien auf. Die Vorabprüfung kontrolliert unter anderem Quelldateien, Schreibzugriff und Platzbedarf. Sie legt eine temporäre Schreibprobe im Ziel an. Die Vorschau zeigt nur die ersten Teile und bei Jahresarchiven die Eckjahre. Die Größe einzelner Nachrichten und die PST-Verwaltungsdaten können eine Zielgröße überschreiten.
@@ -20,12 +22,12 @@ Die Analyse listet logische Pfade, Stückzahlen, Bytegrößen und Quelldateien a
 Erst nach Prüfung der Hinweise konvertieren. Das folgende Beispiel setzt die Kontenaufteilung fort und kontrolliert danach die erzeugten Dateien anhand des Manifests.
 
 ```powershell
-$antwort = & $cli convert @quellen --output $ziel --split account --json
+$antwort = & $cli --language de convert @quellen --output $ziel --split account --json
 $code = $LASTEXITCODE
 if ($code -notin 0,3,4) { throw "Migration fehlgeschlagen (Exit $code)" }
 $auftrag = $antwort | ConvertFrom-Json
 $auftrag | Format-List Status, Directory, Converted, WithWarnings, Excluded, Failed
-& $cli verify $auftrag.Directory
+& $cli --language de verify $auftrag.Directory
 if ($LASTEXITCODE -ne 0) { throw 'Integritätsprüfung fehlgeschlagen' }
 if ($code -ne 0) { Write-Warning 'Vor weiterer Verwendung alle Abweichungen im Bericht klären.' }
 ```
@@ -46,7 +48,7 @@ if ($code -ne 0) { Write-Warning 'Vor weiterer Verwendung alle Abweichungen im B
 Mit Strg+C einen kontrollierten Abbruch anfordern und das Ende des Prozesses abwarten. Bei abrupt geschlossenem Terminal kann ein älterer Status zurückbleiben. Unvollständige Dateien nie als Ergebnis verwenden. Bei vorhandener Auftragsdatei mit demselben Windows-Benutzerkonto fortsetzen. Der Kern prüft die Quellen erneut und erstellt die Ausgabe in einem neuen Auftragsordner. Der ursprüngliche unterbrochene Ordner bleibt erhalten.
 
 ```powershell
-& $cli resume 'C:\PST\Migration-Beispiel\Auftrag.json'
+& $cli --language de resume 'C:\PST\Migration-Beispiel\Auftrag.json'
 ```
 
 | Exit | Bedeutung |
@@ -67,6 +69,6 @@ dotnet build src/Cli -c Release -m:1
 ./tests/Cli/Test-Cli.ps1
 ```
 
-Der optionale Parameter `-Cli` wählt eine eigene veröffentlichte MBOX2PST.Cli.exe. Die 18 Aufrufe des Skripts gegen die Release-Kompilierung bestanden. Nachweis in `artifacts/CliTest.txt`. Das Referenzprofil ergab 14 Nachrichten und zwei Konto-PSTs. Die Analyse zweier einzelner Quellen ergab fünf Nachrichten. Der Datumsfilter ergab drei. Die Ordnerauswahl, die Erzeugung der Zuordnungsdatei und die Wiederholungsprüfung bestanden. Erwartete Warnungen, das beschädigte Archiv, fehlerhafte Optionen, Ziel innerhalb der Quelle, fehlendes Manifest, abgeschlossener Auftrag und manipulierte PST ergaben die vorgesehenen abweichenden Exitcodes.
+Der optionale Parameter `-Cli` wählt eine eigene veröffentlichte MBOX2PST.Cli.exe. Die ursprünglichen 18 Aufrufe für Version 0.8.0 des Skripts gegen die Release-Kompilierung bestanden. Nachweis in `artifacts/CliTest.txt`. Das Referenzprofil ergab 14 Nachrichten und zwei Konto-PSTs. Die Analyse zweier einzelner Quellen ergab fünf Nachrichten. Der Datumsfilter ergab drei. Die Ordnerauswahl, die Erzeugung der Zuordnungsdatei und die Wiederholungsprüfung bestanden. Erwartete Warnungen, das beschädigte Archiv, fehlerhafte Optionen, Ziel innerhalb der Quelle, fehlendes Manifest, abgeschlossener Auftrag und manipulierte PST ergaben die vorgesehenen abweichenden Exitcodes.
 
 Zusatzprüfung in der VM, Nachweis B. Der mit dem Desktoptest unterbrochene Auftrag über 28.000 synthetische Nachrichten wurde über `resume` abgeschlossen. Die drei Teile enthalten 10.000, 10.000 und 8.000 Nachrichten, ohne gemeldete Fehler. Die Folgeprüfung bestand. Eine weitere Fortsetzung desselben Tickets wurde mit Exit 1 abgelehnt. Lokal liegt die Ausgabe in `.work/desktop/cli/resume.json`. Bei einem Abbruchversuch im Pseudoterminal endete die gesamte Prozessgruppe abrupt und der Status blieb auf Konvertierung. Ein gezielt an eine isolierte Testkonsole gesendetes Windows-Signal CTRL_C_EVENT ergab dagegen Exit 130 und den Status „Unterbrochen“. Protokoll unter `.work/desktop/cli/Interrupt/Signal.log`. Diese Prüfung bestätigt nur die kontrollierte Behandlung des zugestellten Signals.

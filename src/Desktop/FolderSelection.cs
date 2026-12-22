@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using static MboxPst.Localization;
 
 namespace MboxPst;
 
@@ -21,6 +22,8 @@ public partial class MainWindow
         public bool Included { get; private set; } = true;
         public event PropertyChangedEventHandler? PropertyChanged;
         private bool? selected = true;
+
+        public void RefreshText() => PropertyChanged?.Invoke(this, new(null));
 
         public bool? Selected
         {
@@ -73,6 +76,7 @@ public partial class MainWindow
     private readonly List<FolderNode> roots = [];
     private readonly List<FolderNode> entries = [];
     private int previewGeneration;
+    private PreviewItem[]? lastPreview;
 
     private IEnumerable<AnalyzedMailbox> Chosen() =>
         entries.Where(n => n.Included).Select(n => n.Mailbox!);
@@ -80,6 +84,7 @@ public partial class MainWindow
     private void LoadAnalysis(Analysis data)
     {
         analysis = data;
+        analysisLanguage = LanguageCode;
         Tree.ItemsSource = null;
         Search.Clear();
         entries.Clear();
@@ -99,7 +104,7 @@ public partial class MainWindow
                 }
                 current = item;
             }
-            if (current!.Mailbox != null) throw new InvalidDataException("Doppelter Zielordner. Analyse prüfen.");
+            if (current!.Mailbox != null) throw new InvalidDataException(T("Duplicate destination folder. Review the analysis.", "Doppelter Zielordner. Analyse prüfen."));
             current.Mailbox = box;
             entries.Add(current);
         }
@@ -107,13 +112,13 @@ public partial class MainWindow
         Tree.ItemsSource = roots;
         UpdateSelection();
         SetDetails(null);
-        if (entries.Count == 0) Alert("Keine unterstützten Ordner gefunden. Prüfen Sie die Quellen und Hinweise.");
+        if (entries.Count == 0) Alert(T("No supported folders found. Check the sources and warnings.", "Keine unterstützten Ordner gefunden. Prüfen Sie die Quellen und Hinweise."));
     }
 
     private void UpdateSelection()
     {
         var list = Chosen().ToArray();
-        SelectionInfo.Text = $"{list.Length:N0} von {Number(entries.Count, "Ordner", "Ordnern")}   ·   {Messages(list.Sum(x => x.Count))}";
+        SelectionInfo.Text = $"{list.Length:N0} {T("of", "von")} {Number(entries.Count, T("folder", "Ordner"), T("folders", "Ordnern"))}   ·   {Messages(list.Sum(x => x.Count))}";
         if (page == 1) Next.IsEnabled = list.Length > 0;
     }
 
@@ -133,26 +138,27 @@ public partial class MainWindow
 
     private void ShowFolder(object sender, RoutedPropertyChangedEventArgs<object> e) => SetDetails(e.NewValue as FolderNode);
 
-    private void SetDetails(FolderNode? node)
+    private void SetDetails(FolderNode? node, bool keepPreview = false)
     {
         if (analysis == null) return;
         ++previewGeneration;
-        PreviewText.Text = "";
+        if (!keepPreview) lastPreview = null;
+        PreviewText.Text = lastPreview == null ? "" : FormatPreview(lastPreview);
         var box = node?.Mailbox;
         PreviewButton.Visibility = Show(box?.Count > 0);
         PreviewButton.IsEnabled = true;
         var list = box != null ? [box] : node?.Descendants().ToArray() ?? analysis.Mailboxes;
-        Summary.Text = node?.Title ?? "Analyseergebnis";
+        Summary.Text = node?.Title ?? T("Analysis summary", "Analyseergebnis");
         var first = list.Select(m => m.FirstUtc).Min();
         var last = list.Select(m => m.LastUtc).Max();
-        var range = first != null ? $"{first:d} bis {last:d} (UTC)" : "Kein Zeitraum ermittelt";
-        string group = node == null ? $"{Number(sources.Count, "Quelle", "Quellen")}   ·   {Number(roots.Count, "Konto", "Konten")}   ·   " : "";
-        Details.Text = $"{group}{list.Length:N0} Ordner\n{Messages(list.Sum(x => x.Count))}   ·   {Size(list.Sum(x => x.Box.Size))}\n{range}";
-        PathHint.Text = box == null ? "Angaben einschließlich Unterordnern" : $"{box.Box.Path}\nNur dieser Ordner, ohne Unterordner";
+        var range = first != null ? $"{DateLabel(first)} {T("to", "bis")} {DateLabel(last)} (UTC)" : T("No dates available", "Kein Zeitraum ermittelt");
+        string group = node == null ? $"{Number(sources.Count, T("source", "Quelle"), T("sources", "Quellen"))}   ·   {Number(roots.Count, T("account", "Konto"), T("accounts", "Konten"))}   ·   " : "";
+        Details.Text = $"{group}{Number(list.Length, T("folder", "Ordner"), T("folders", "Ordner"))}\n{Messages(list.Sum(x => x.Count))}   ·   {Size(list.Sum(x => x.Box.Size))}\n{range}";
+        PathHint.Text = box == null ? T("Includes subfolders", "Angaben einschließlich Unterordnern") : $"{box.Box.Path}\n{T("This folder only, excluding subfolders", "Nur dieser Ordner, ohne Unterordner")}";
         var warnings = analysis.Warnings;
-        AnalysisWarnings.Text = (box?.Warning == null ? "" : $"Dieser Ordner\n{box.Warning}\n\n") +
-            (warnings.Length == 0 ? "" : $"Hinweise zur Analyse ({warnings.Length:N0})\n" + string.Join("\n", warnings.Take(80)) +
-                (warnings.Length > 80 ? "\nWeitere Hinweise in der Vorabprüfung." : ""));
+        AnalysisWarnings.Text = (box?.Warning == null ? "" : $"{T("This folder", "Dieser Ordner")}\n{box.Warning}\n\n") +
+            (warnings.Length == 0 ? "" : $"{T("Analysis warnings", "Hinweise zur Analyse")} ({warnings.Length:N0})\n" + HistoricalNotes(analysisLanguage) + string.Join("\n", warnings.Take(80)) +
+                (warnings.Length > 80 ? T("\nSee the preflight check for additional warnings.", "\nWeitere Hinweise in der Vorabprüfung.") : ""));
     }
 
     private async void Preview(object sender, RoutedEventArgs e)
@@ -160,20 +166,31 @@ public partial class MainWindow
         if (Tree.SelectedItem is not FolderNode { Mailbox: { } box }) return;
         int generation = ++previewGeneration;
         PreviewButton.IsEnabled = false;
+        KeepLanguage();
         try
         {
             var items = await Task.Run(() => Migration.Preview(box));
             if (generation != previewGeneration) return;
-            static string Clean(string text)
-            {
-                var abbreviated = text.Length > 150 ? text[..150] + "…" : text;
-                return new string(abbreviated.Where(c => !char.IsControl(c) && c is not (>= '\u202A' and <= '\u202E')).ToArray());
-            }
-            PreviewText.Text = items.Length == 0 ? "Keine Vorschau verfügbar." :
-                "Auszug der ersten zehn Einträge (UTC)\n\n" + string.Join("\n\n", items.Select(m =>
-                    $"{m.SentUtc?.ToString("g") ?? "Datum unbekannt"}   ·   {Clean(m.Sender)}\n{Clean(m.Subject)}"));
+            lastPreview = items;
+            PreviewText.Text = FormatPreview(items);
         }
-        catch (Exception ex) { if (generation == previewGeneration) PreviewText.Text = $"Vorschau nicht möglich. {ex.Message}"; }
-        finally { if (generation == previewGeneration) PreviewButton.IsEnabled = true; }
+        catch (Exception ex) { if (generation == previewGeneration) PreviewText.Text = T("Preview unavailable. ", "Vorschau nicht möglich. ") + ex.Message; }
+        finally
+        {
+            if (generation == previewGeneration) PreviewButton.IsEnabled = true;
+            UnlockLanguage();
+        }
+    }
+
+    private static string FormatPreview(PreviewItem[] items)
+    {
+        static string Clean(string text)
+        {
+            var abbreviated = text.Length > 150 ? text[..150] + "…" : text;
+            return new string(abbreviated.Where(c => !char.IsControl(c) && c is not (>= '\u202A' and <= '\u202E')).ToArray());
+        }
+        return items.Length == 0 ? T("No preview available.", "Keine Vorschau verfügbar.") :
+            T("Preview of the first ten messages (UTC)\n\n", "Auszug der ersten zehn Einträge (UTC)\n\n") + string.Join("\n\n", items.Select(m =>
+                $"{m.SentUtc?.ToString(T("yyyy-MM-dd HH:mm", "dd.MM.yyyy HH:mm")) ?? T("Unknown date", "Datum unbekannt")}   ·   {Clean(m.Sender)}\n{Clean(m.Subject)}"));
     }
 }

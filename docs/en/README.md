@@ -2,14 +2,14 @@
 
 [Project home](../../README.md) · [Deutsche Projektseite](../../README.de.md)
 
-These guides cover version 0.8.0 for Windows 11 x64. Start with a synthetic profile and review the [release assessment](release.md) before trying your own archive. The application interface, generated reports and original test logs use German. The English guides retain exact button labels, command options and filenames so you can follow along.
+These guides cover version 0.9.0 for Windows 11 x64. Start with a synthetic profile and review the [release assessment](release.md) before trying your own archive. The desktop app, CLI and reports use English by default. Choose **Deutsch** in the top-right menu or pass `--language de` to the CLI. Historical test logs retain their original language.
 
 ## Use the converter
 
 | Guide | What you will learn |
 |---|---|
 | [Build and install](build.md) | Set up the SDK, build the portable app and MSI, install per user and rerun checks. |
-| [Desktop walkthrough](guide.md) | Follow the six German screens, compare the sample with its expected values, read the reports and recover an interrupted job. |
+| [Desktop walkthrough](guide.md) | Follow the six screens, compare the sample with its expected values, read the reports and recover an interrupted job. |
 | [Command line](cli.md) | Analyze, plan, convert, verify and resume jobs using PowerShell. Includes all flags and exit codes. |
 | [Classic Outlook](outlook.md) | Validate a disposable copy against the original dates, attachments, flags and folder tree. |
 | [Microsoft 365](purview.md) | Review a Purview CSV, prepare an authorized test import and reconcile the target mailbox. |

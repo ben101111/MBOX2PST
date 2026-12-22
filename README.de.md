@@ -2,7 +2,9 @@
 
 [English](README.md) · **Deutsch**
 
-**Windows 11 x64** · **Version 0.8.0** · **Deutsch** · **Offline-Konvertierung**
+**Windows 11 x64** · **Version 0.9.0** · **Englisch und Deutsch** · **Offline-Konvertierung**
+
+Ab Version 0.9.0 startet MBOX2PST auf Englisch. Wähle oben rechts **Deutsch**. Die App merkt sich deine Auswahl. Für die Kommandozeile gibt es `--language de`. Bestehende Aufträge und Ergebnisse kannst du in beiden Sprachen fortsetzen oder prüfen.
 
 MBOX2PST überträgt lokal gespeicherte E-Mails aus Thunderbird in neue Unicode-PST-Dateien. Du kannst ein vollständiges Profil mit mehreren Konten, einzelne MBOX-Dateien oder ausgewählte Ordner übernehmen. Am Ende zeigt ein Bericht, welche Nachrichten im Ziel angekommen sind, welche ausgelassen wurden und wo eine manuelle Prüfung nötig ist.
 
@@ -10,7 +12,7 @@ MBOX2PST überträgt lokal gespeicherte E-Mails aus Thunderbird in neue Unicode-
 
 ![Ordnerauswahl in MBOX2PST mit zwei Konten, acht Ordnern und 14 Nachrichten aus dem Testprofil](artifacts/Screenshots/04-Ordner.png)
 
-*Die Ordnerauswahl zeigt den Bestand des [mitgelieferten Testprofils](samples/Profil). Auch gleichnamige Posteingänge verschiedener Konten, leere Ordner und Unterordner mit internationalen Zeichen bleiben unterscheidbar.*
+*Die Ordnerauswahl aus Version 0.8.0 zeigt den Bestand des [mitgelieferten Testprofils](samples/Profil). Auch gleichnamige Posteingänge verschiedener Konten, leere Ordner und Unterordner mit internationalen Zeichen bleiben unterscheidbar.*
 
 > [!IMPORTANT]
 > **Funktionsfähige Entwicklungsversion für Tests mit Archivkopien.** Die PST-Dateien wurden mit zwei Lesebibliotheken geprüft. Die Abnahme in klassischem Outlook, der Import in einen Microsoft-365-Testmandanten und der Test auf einem frischen Windows-System stehen aus. Originalarchive aufbewahren.

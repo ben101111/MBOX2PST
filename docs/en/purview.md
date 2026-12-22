@@ -19,8 +19,8 @@
 
 ```csv
 Workload,FilePath,Name,Mailbox,IsArchive,TargetRootFolder,ContentCodePage,SPFileContainer,SPManifestContainer,SPSiteUrl
-Exchange,,Archiv_001.pst,test@example.org,FALSE,/Thunderbird,,,,
-Exchange,Older,Archiv_002.pst,test@example.org,TRUE,/Thunderbird,,,,
+Exchange,,Archive_001.pst,test@example.org,FALSE,/Thunderbird,,,,
+Exchange,Older,Archive_002.pst,test@example.org,TRUE,/Thunderbird,,,,
 ```
 
 An empty FilePath means the container root. Otherwise specify the relative folder without `ingestiondata`. FALSE routes to the primary mailbox and TRUE to the online archive. `/Thunderbird` keeps a separate destination root. A bare slash can merge matching folders. Replace the sample values with authorized test targets before use.

@@ -7,8 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>MBOX2PST</AssemblyName>
     <Product>MBOX2PST</Product>
-    <Description>Thunderbird-Archive lokal in Unicode-PST konvertieren</Description>
-    <Version>0.8.0</Version>
+    <Description>Convert local Thunderbird archives to Unicode PST files</Description>
     <ApplicationIcon>App.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

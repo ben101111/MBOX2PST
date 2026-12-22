@@ -2,7 +2,16 @@
 
 [English documentation](README.md) · [Deutsch](../CLI.md)
 
-`MBOX2PST.Cli.exe` and the desktop app share the same conversion engine. Command names, flags and JSON property names are in English. Progress, warnings and status values are in German. Use exit codes and structured counts in scripts. Conversion starts immediately.
+`MBOX2PST.Cli.exe` and the desktop app share the same conversion engine. Command names, flags and JSON property names are in English. The CLI starts in English for every invocation, independently of the desktop preference. Use `--language de` to emit German help, progress, errors, statuses, filenames and reports. The explicit English option is `--language en`. Use exit codes and structured counts in scripts. Conversion starts immediately.
+
+## Upgrading scripts from 0.8.0
+
+Add `--language de` to retain German names such as `Archiv_001.pst`, `Ergebnis` and `Bericht.json`. In English these become `Archive_001.pst`, `Result` and `Report.json`. The output contains `Directory`, `Files` and numeric counters in both languages. Read these fields instead of building paths from status text. Dates on the command line always use `YYYY-MM-DD`. Running `verify` and `resume` accepts existing German jobs in both modes.
+
+```powershell
+.\MBOX2PST.Cli.exe --help
+.\MBOX2PST.Cli.exe --help --language de
+```
 
 ## Analyze, plan and convert
 
@@ -41,7 +50,7 @@ Expect two PSTs containing seven messages each. The `verify` command expects the
 | `plan SOURCE [SOURCE …] --output DIR` | Check source, space and destination. Preview grouping and expected parts. |
 | `convert SOURCE [SOURCE …] --output DIR` | Create a separate job in an existing local NTFS directory outside all sources. |
 | `verify RESULT_DIR` | Reopen the job's PSTs and compare structure, checksums and key counters. |
-| `resume PATH_TO_AUFTRAG.JSON` | Revalidate sources and rebuild an interrupted job in a new directory under the same Windows account. |
+| `resume PATH_TO_JOB.JSON` | Revalidate sources and rebuild an interrupted job in a new directory under the same Windows account. |
 
 Use `--help` for built-in help. `--json` writes UTF-8 JSON to standard output. Progress and diagnostics use standard error. `--quiet` suppresses progress.
 
@@ -49,7 +58,7 @@ Use `--help` for built-in help. `--json` writes UTF-8 JSON to standard output. P
 |---|---|
 | `--folder A/Projekte --folder B/Inbox` | Repeat to include each path and its descendants. Without this option all recognized folders are selected. The example converts eight sample messages and excludes six. |
 | `--from 2014-01-01 --to 2016-12-31` | Inclusive UTC send dates. The example selects three messages from the full sample. |
-| `--name Archiv` | Output filename stem without extension. The default is `Archiv`. |
+| `--name Archive` | Output filename stem without extension. The default is `Archive`. |
 | `--split together` | One logical set. Other modes are `account`, `archive`, `topfolder` and `year`. Every mode can create additional parts. |
 | `--max-mib 1024` | Target size per part, 1–2,048 MiB. Check the actual sizes in the report. |
 | `--check full` | Default check including bodies and attachments. `metadata` and `structure` reduce coverage and produce a warning. |

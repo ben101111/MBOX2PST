@@ -1,14 +1,17 @@
 namespace MboxPst;
 
 public sealed record AnalyzedMailbox(Mailbox Box, long Count, DateTime? FirstUtc, DateTime? LastUtc, string? Warning, string Sha256, string Folder);
-public sealed record Analysis(AnalyzedMailbox[] Mailboxes, string[] Warnings);
+public sealed record Analysis(AnalyzedMailbox[] Mailboxes, string[] Warnings)
+{
+    internal string FallbackAccount { get; init; } = OutputNames.BaseName;
+}
 public enum SplitMode { Together, Account, Archive, TopFolder, Year }
 public enum CheckLevel { Structure, Metadata, Full }
 public sealed record JobOptions
 {
     public string[] SelectedPaths { get; init; } = [];
     public string OutputFolder { get; init; } = "";
-    public string BaseName { get; init; } = "Archiv";
+    public string BaseName { get; init; } = OutputNames.BaseName;
     public SplitMode Split { get; init; }
     public int MaxMiB { get; init; } = 1024;
     public bool RecoverDeleted { get; init; }

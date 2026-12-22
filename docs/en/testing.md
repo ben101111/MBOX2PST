@@ -4,6 +4,12 @@
 
 These are observations from synthetic data on one Windows 11 Enterprise Evaluation x64 VM. The guest reported an i5-14600KF, eight cores, 16 logical processors and 48 GiB of RAM. Storage was a local NTFS volume. Other development work ran on the same machine. The tests do not establish throughput guarantees.
 
+## Version 0.9.0
+
+The language tests cover a clean English start, remembered German settings, date conversion and switching languages with selections intact. Command-line tests cover both help texts, incorrect arguments, output languages, status values, CSV headers, result names and verification in the other language. Regression tests include interruption, resuming in either direction and duplicate resume protection.
+
+The published logs and load measurements below are from version 0.8.0. The commands use current filenames.
+
 ## Independent comparison
 
 The application uses a different library to read each completed PST. A separate Python test uses the standard email parser for the sample source and native libpff for the PST. Expected fields were set before serialization. The comparison covers folder paths, multiplicity, subject, sender, recipient roles, read and draft flags, IPM.Note, Message-ID, sent and received times, selected headers, bodies, filenames, content IDs, sizes and attachment hashes. For the independent text comparison, CRLF and LF are equivalent and trailing line endings and nulls are ignored.
@@ -26,7 +32,7 @@ $cli = (Resolve-Path ./artifacts/Local/Portable/MBOX2PST.Cli.exe).Path
 For the combined output from the [README sample](../../README.md), use the same session and its `$job` variable. The `--job` option compares the single-file reference run against its reports and ledger.
 
 ```powershell
-& $python -I tests/Independent/verify.py (Join-Path $job.Directory 'Archiv_001.pst') --job
+& $python -I tests/Independent/verify.py (Join-Path $job.Directory 'Archive_001.pst') --job
 ```
 
 ## Load measurements

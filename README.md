@@ -1,14 +1,16 @@
 # MBOX2PST · Thunderbird to Outlook
 
-**English** · [Deutsch](README.de.md) &nbsp; | &nbsp; Windows 11 x64 · .NET 10 · v0.8.0
+**English** · [Deutsch](README.de.md) &nbsp; | &nbsp; Windows 11 x64 · .NET 10 · v0.9.0
 
 Convert local Thunderbird mail archives into Unicode PST files for Outlook. Choose a whole profile, individual MBOX files or specific folders. After writing each PST, MBOX2PST opens it with a separate reader and reports which messages were converted, skipped or need attention.
 
-[Getting started](docs/en/guide.md) · [Command line](docs/en/cli.md) · [Build from source](docs/en/build.md) · [Test results](docs/en/testing.md) · [All documentation](docs/en/README.md)
+[Download the Windows preview](https://github.com/ben101111/MBOX2PST/releases) · [Getting started](docs/en/guide.md) · [Command line](docs/en/cli.md) · [Build from source](docs/en/build.md) · [Test results](docs/en/testing.md) · [All documentation](docs/en/README.md)
 
-![MBOX2PST folder selection showing two accounts, eight mail folders and 14 messages in the sample archive](artifacts/Screenshots/04-Ordner.png)
+![MBOX2PST folder selection showing two accounts, eight mail folders and 14 messages in the sample archive](artifacts/Screenshots/en/22-folders.png)
 
-*The [sample profile](samples/Profil) has two inboxes, an empty folder and nested folders with international names. The desktop interface and generated reports are in German. The [English walkthrough](docs/en/guide.md) explains the on-screen labels.*
+*The [sample profile](samples/Profil) has two inboxes, an empty folder and nested folders with international names. Folder names reflect the source archive.*
+
+**New in 0.9.0** · The app, CLI and reports now default to English. Choose **Deutsch** in the top-right menu to switch languages. The desktop app remembers your choice. Scripts can use `--language de` to keep German reports, filenames and status labels. You can [resume or verify earlier jobs](docs/en/guide.md#recover-safely) in either language.
 
 > [!IMPORTANT]
 > **Development build. Use copies of your archives and keep the originals.** Two PST readers have checked the test output. Opening it in classic Outlook, importing it into Microsoft 365 and installing it on a clean Windows machine still need testing.
@@ -21,7 +23,7 @@ Convert local Thunderbird mail archives into Unicode PST files for Outlook. Choo
 - **Preserve message details.** Transfer sender and recipient roles, subject, available sent and received times, read status, plain text, HTML, inline images and attachments. See the [field mapping and limits](docs/en/architecture.md).
 - **Check the result.** Full verification compares folder paths, message references, metadata, bodies and decoded attachment hashes. HTML, CSV, JSON and JSONL reports let you investigate individual source records.
 
-[Output settings](artifacts/Screenshots/11-Ausgabe.png) · [Completed migration](artifacts/Screenshots/13-Ergebnis.png) · [Example of a partial result](artifacts/Screenshots/20-Unvollständig.png)
+[Output settings](artifacts/Screenshots/en/11-output.png) · [Completed migration](artifacts/Screenshots/en/13-results.png) · [Dark theme](artifacts/Screenshots/en/23-dark.png)
 
 ## Try the included sample
 
@@ -49,6 +51,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Verification failed' }
 Expect 14 converted messages, no exclusions or errors, ten logical folders including the account roots, one inline image and two other attachments. Compare the output with the [expected values](samples/Soll.json). To see how a damaged archive is handled, run a separate job on [the damaged sample](samples/Fehler/Defekt).
 
 ## What has been tested?
+
+[Version 0.9.0](artifacts/Tests/0.9.0.md) passed the English and German workflow tests, including switching languages, reopening earlier results and resuming jobs across languages. The larger benchmarks below were measured on version 0.8.0.
 
 | Synthetic workload | Observed result on the test VM |
 |---|---|

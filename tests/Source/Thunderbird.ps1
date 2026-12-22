@@ -2,15 +2,20 @@
 [CmdletBinding()]
 param(
     [switch]$InstallMissing,
-    [switch]$Open
+    [switch]$Open,
+    [ValidateSet('en', 'de')][string]$Language = 'en'
 )
 $ErrorActionPreference = 'Stop'
+function Get-TestText([string]$English, [string]$German) {
+    if ($Language -eq 'de') { return $German }
+    return $English
+}
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $sample = Join-Path $root 'samples\Profil'
 $area = Join-Path $root '.work\source'
 New-Item $area -ItemType Directory -Force | Out-Null
 if (Get-Process -Name thunderbird -ErrorAction SilentlyContinue) {
-    throw 'Bitte Thunderbird vor dem isolierten Test schließen.'
+    throw (Get-TestText 'Close Thunderbird before running the isolated test.' 'Bitte Thunderbird vor dem isolierten Test schließen.')
 }
 
 function Find-ThunderbirdTestProgram {
@@ -32,17 +37,17 @@ if (!$tb -and $InstallMissing) {
     $signature = Get-AuthenticodeSignature -LiteralPath $package
     if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'CN=Mozilla Corporation,' -or
         (Get-FileHash -LiteralPath $package -Algorithm SHA512).Hash -ne $expected) {
-        throw 'Signatur, Herausgeber oder Paketprüfsumme weicht von Mozilla ab.'
+        throw (Get-TestText 'The package signature, publisher or checksum does not match Mozilla.' 'Signatur, Herausgeber oder Paketprüfsumme weicht von Mozilla ab.')
     }
     $install = Start-Process -FilePath $package -ArgumentList '-ms' -PassThru -Wait -WindowStyle Hidden
-    if ($install.ExitCode -ne 0) { throw "Fehler bei der Thunderbird-Installation ($($install.ExitCode))" }
+    if ($install.ExitCode -ne 0) { throw (Get-TestText "Thunderbird installation failed ($($install.ExitCode))" "Fehler bei der Thunderbird-Installation ($($install.ExitCode))") }
     $tb = Find-ThunderbirdTestProgram
 }
-if (!$tb) { throw 'Thunderbird fehlt im Standardpfad. Testinstallation optional über -InstallMissing.' }
+if (!$tb) { throw (Get-TestText 'Thunderbird was not found in a standard location. To install it for testing, use -InstallMissing.' 'Thunderbird fehlt im Standardpfad. Testinstallation optional über -InstallMissing.') }
 $program = Get-Item -LiteralPath $tb
 Write-Output "$($program.FullName) | $($program.VersionInfo.ProductVersion)"
 if ((Get-FileHash -LiteralPath "$sample\prefs.js").Hash -ne 'B398FF9D4F1D627372F82B93489BD72ADE55E04BCC5CF1B24E7528E1FFC87CD4') {
-    throw 'Die Profilkonfiguration weicht vom synthetischen Testbestand ab.'
+    throw (Get-TestText 'Profile settings differ from the synthetic test data.' 'Die Profilkonfiguration weicht vom synthetischen Testbestand ab.')
 }
 $dir = Join-Path $area "Thunderbird-$([Guid]::NewGuid().ToString('N'))"
 New-Item -Path $dir -ItemType Directory | Out-Null
@@ -72,7 +77,7 @@ user_pref("mail.startup.enabledMailCheck", false);
 user_pref("network.manage-offline-status", false);
 user_pref("offline.startup_state", 3);
 '@ | Set-Content -LiteralPath "$dir\user.js" -Encoding utf8NoBOM
-Write-Output "Testkopie $dir"
+Write-Output (Get-TestText "Test copy $dir" "Testkopie $dir")
 if ($Open) {
     Start-Process -FilePath $tb -ArgumentList '-no-remote','-offline','-profile',('"' + $dir + '"')
 }

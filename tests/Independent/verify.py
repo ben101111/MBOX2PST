@@ -241,10 +241,11 @@ def compare(folders, messages, expected, from_pst):
 
 def compare_job(path, messages, checksum):
     """Cross-check a single-file reference run against its reports and ledger."""
-    manifest_path = path.with_name("Integritaet.json")
+    english = path.with_name("Integrity.json").is_file()
+    manifest_path = path.with_name("Integrity.json" if english else "Integritaet.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
-    report = json.loads(path.with_name("Bericht.json").read_text(encoding="utf-8-sig"))
-    ledger_path = path.with_name("Nachrichten.jsonl")
+    report = json.loads(path.with_name("Report.json" if english else "Bericht.json").read_text(encoding="utf-8-sig"))
+    ledger_path = path.with_name("Messages.jsonl" if english else "Nachrichten.jsonl")
     rows = [json.loads(v) for v in ledger_path.read_text(encoding="utf-8-sig").splitlines()]
     errors = []
     with ledger_path.open("rb") as stream:
@@ -264,8 +265,9 @@ def compare_job(path, messages, checksum):
     if Counter((v["Folder"], v["Id"], v["File"]) for v in rows) != Counter(
             (m["folder"], m["reference"], path.name) for m in messages):
         errors.append("Message references")
+    statuses = ("Converted", "Difference") if english else ("Übernommen", "Abweichung")
     for row in rows:
-        if row["Result"] not in ("Übernommen", "Abweichung"):
+        if row["Result"] not in statuses:
             errors.append("Message status")
     return {"entries": len(rows), "differences": errors}
 

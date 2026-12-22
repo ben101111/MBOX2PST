@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/Core/Source/*.cs" Link="%(Filename)%(Extension)" />
+    <Compile Include="../../src/Core/Localization.cs" Link="Localization.cs" />
   </ItemGroup>
 </Project>

@@ -4,6 +4,8 @@ using System.Text;
 using System.Text.Json;
 using MboxPst;
 
+// Run the established 0.8 behavioral tests in German; exercise cross-language jobs below.
+Localization.SetLanguage("de");
 string area = Path.GetFullPath(".work/run-" + Guid.NewGuid().ToString("N")[..8]);
 Directory.CreateDirectory(area);
 Console.WriteLine(area);
@@ -215,6 +217,38 @@ using (var gate = new ManualResetEventSlim(true))
     File.WriteAllText(ticket, "{\"Auftrag\":\"AQID\"}");
     Reject<InvalidDataException>(() => Migration.Resume(ticket, null, gate, default), "Manipulierter DPAPI-Auftrag abgelehnt");
 }
+// Cancel an English job, resume in German and verify its results in English.
+{
+    Localization.SetLanguage("en");
+    using var gate = new ManualResetEventSlim(true);
+    using var cts = new CancellationTokenSource();
+    var directory = Directory.CreateDirectory(Path.Combine(area, "English")).FullName;
+    var options = Options(input) with { OutputFolder = directory };
+    Reject<OperationCanceledException>(() => Migration.Run(input, options, new Callback(p =>
+    {
+        if (p.Phase == "Conversion") cts.Cancel();
+    }), gate, cts.Token), "Cancel during conversion");
+    var file = Directory.GetFiles(directory, "Job.json", SearchOption.AllDirectories).Single();
+    Localization.SetLanguage("de");
+    var resumed = Migration.Resume(file, null, gate, default);
+    Assert(resumed.Converted == 14 && resumed.Status == "Abgeschlossen" && resumed.Files.Single().Name == "Archive_001.pst",
+        "Resume in German and retain the original output name");
+    Localization.SetLanguage("en");
+    Migration.Verify(resumed.Directory);
+    Reject<InvalidOperationException>(() => Migration.Resume(file, null, gate, default), "Cross-language repeat resume blocked");
+    Reject<InvalidOperationException>(() => Migration.Resume(Path.Combine(resumed.Directory, "..", "Auftrag.json"), null, gate, default),
+        "Cross-language resume of a completed job blocked");
+    var collision = Directory.CreateDirectory(Path.Combine(area, "Recovered")).FullName;
+    File.WriteAllText(Path.Combine(collision, "Inbox"), original);
+    var reserved = Migration.Analyze([collision]);
+    var target = Directory.CreateDirectory(Path.Combine(area, "English-collision")).FullName;
+    using var cancel = new CancellationTokenSource();
+    Reject<OperationCanceledException>(() => Migration.Run(reserved, Options(reserved) with { OutputFolder = target },
+        new Callback(p => { if (p.Phase == "Conversion") cancel.Cancel(); }), gate, cancel.Token), "Interrupt a job with a reserved account name");
+    Localization.SetLanguage("de");
+    var ticket = Directory.GetFiles(target, "Job.json", SearchOption.AllDirectories).Single();
+    Assert(Migration.Resume(ticket, null, gate, default).Converted == 1, "Resume when reserved names differ between languages");
+}
 var demand = input with { Mailboxes = input.Mailboxes.Select(x => x with { Count = 1000000000 }).ToArray() };
 Reject<IOException>(() => Migration.Preflight(demand, opt), "T037 simulierter Platzbedarf über Kapazität");
 var scenarios = new[] { "samples/Profil/Mail/A/Inbox", "samples/Profil/Mail/B/Inbox" };
@@ -231,7 +265,10 @@ using (var p = Process.Start(child)!)
     Assert(p.WaitForExit(30000) && p.ExitCode == 76 && Directory.GetFiles(crashFolder, "*.partial", SearchOption.AllDirectories).Length == 1, "T040 Prozessende mitten im Auftrag");
     string file = Directory.GetFiles(crashFolder, "Auftrag.json", SearchOption.AllDirectories).Single();
     using var gate = new ManualResetEventSlim(true);
+    Localization.SetLanguage("en");
     var restart = Migration.Resume(file, null, gate, default);
+    Assert(restart.Status == "Completed" && Path.GetFileName(restart.Directory) == "Result", "Resume a German job in English");
+    Localization.SetLanguage("de");
     Migration.Verify(restart.Directory);
     Assert(restart.Converted == 14 && restart.Failed == 0, "T040 Neuaufbau nach Prozessende");
     Reject<InvalidOperationException>(() => Migration.Resume(file, null, gate, default), "T057 erneute Wiederaufnahme gesperrt");

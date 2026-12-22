@@ -14,7 +14,7 @@ The repository does not include a project-wide open-source license for MBOX2PST.
 | .NET and Windows Desktop runtimes 10.0.16 | Self-contained x64 runtime and WPF | MIT and the notices supplied with the runtime packs |
 | System.Security.Cryptography.ProtectedData 10.0.16, System.Security.Cryptography.Pkcs 11.0.1 and System.Formats.Asn1 11.0.1 | Windows data protection and supporting libraries | MIT package metadata and package notices |
 
-The [build](build.md) creates `Portable/SBOM.csv` and a `Portable/Lizenzen` directory. Preserve all copyright, license and third-party notices when distributing covered components. Entries without an upstream package hash correspond to missing hash fields in the generated dependency manifest. The package checksums are listed separately in `SHA256SUMS.txt`.
+The [build](build.md) creates `Portable/SBOM.csv` and a `Portable/Licenses` directory. Preserve all copyright, license and third-party notices when distributing covered components. Entries without an upstream package hash correspond to missing hash fields in the generated dependency manifest. The package checksums are listed separately in `SHA256SUMS.txt`.
 
 ## Test tools
 

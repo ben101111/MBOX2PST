@@ -1,10 +1,12 @@
+using static MboxPst.Localization;
 using System.Text.RegularExpressions;
 namespace MboxPst;
 
-internal sealed class FolderNames(bool map)
+internal sealed class FolderNames(bool map, bool german)
 {
+    public FolderNames(bool map) : this(map, IsGerman) { }
     readonly Dictionary<string, string> names = new(StringComparer.Ordinal);
-    readonly HashSet<string> used = new(Migration.Names) { "Deleted Items", "Wiederhergestellt" };
+    readonly HashSet<string> used = new(Migration.Names) { "Deleted Items", german ? "Wiederhergestellt" : "Recovered" };
     public string Map(string[] path)
     {
         string key = "", target = "";
@@ -12,6 +14,7 @@ internal sealed class FolderNames(bool map)
         {
             key += s.Length + ":" + s;
             if (names.TryGetValue(key, out var existing)) { target = existing; continue; }
+            // German standard-folder mapping is an explicit output option, independent of UI language.
             string text = map && target.Length != 0 && !target.Contains('/') ? s.ToLowerInvariant() switch
             {
                 "inbox" => "Posteingang",
@@ -22,7 +25,7 @@ internal sealed class FolderNames(bool map)
                 _ => s
             } : s;
             text = Regex.Replace(text, @"[\\/:*?""<>|\p{Cc}]", "_").Trim();
-            if (text.Length == 0) text = "Ordner";
+            if (text.Length == 0) text = german ? "Ordner" : "Folder";
             if (text.Length > 180) text = text[..(char.IsHighSurrogate(text[179]) ? 179 : 180)];
             var prefix = target.Length == 0 ? "" : target + "/";
             target = prefix + text;
@@ -51,7 +54,7 @@ internal sealed class Groups(JobOptions o)
             SplitMode.Account => box.Folder.Split('/')[0],
             SplitMode.TopFolder => string.Join('/', box.Folder.Split('/').Take(2)),
             SplitMode.Archive => box.Box.Source,
-            SplitMode.Year => year?.ToString() ?? "Ohne_Datum",
+            SplitMode.Year => year?.ToString() ?? T("Undated", "Ohne_Datum"),
             _ => ""
         };
         if (entries.TryGetValue(key, out var group)) return group;

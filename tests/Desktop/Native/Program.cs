@@ -32,8 +32,8 @@ internal static class Program
             var bitmap = Imaging.CreateBitmapSourceFromHBitmap(image, 0, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(bitmap));
-            Directory.CreateDirectory("artifacts/Screenshots");
-            using var stream = File.Create($"artifacts/Screenshots/{file}.png");
+            Directory.CreateDirectory(".work/desktop/en/Screenshots");
+            using var stream = File.Create($".work/desktop/en/Screenshots/{file}.png");
             encoder.Save(stream);
         }
         finally
@@ -71,12 +71,12 @@ internal static class Program
             string Heading() => Control("Heading")?.Current.Name ?? "";
             void Invoke(string id) =>
                 ((InvokePattern)Control(id)!.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
-            Wait(() => Heading() == "Quellen auswählen" && Control("Next")?.Current.IsEnabled == true);
+            Wait(() => (Heading() is "Select sources" or "Quellen auswählen") && Control("Next")?.Current.IsEnabled == true);
             Console.WriteLine($"PASS  {exe}  {root.Current.Name}");
             Thread.Sleep(300);
             Capture(hwnd, "21-Programmstart");
             Invoke("Next");
-            Wait(() => Heading() == "Ordner auswählen" && Control("SelectionInfo")?.Current.Name.Contains("14 Nachrichten") == true);
+            Wait(() => (Heading() is "Select folders" or "Ordner auswählen") && Control("SelectionInfo")?.Current.Name.Contains("14 ") == true);
             Console.WriteLine($"PASS  {Heading()}  {Control("SelectionInfo")!.Current.Name}");
             Thread.Sleep(300);
             Capture(hwnd, "22-Programmfenster");

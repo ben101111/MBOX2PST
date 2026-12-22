@@ -1,3 +1,4 @@
+using static MboxPst.Localization;
 using System.Buffers.Text;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -26,7 +27,7 @@ public static partial class MboxScanner
     /// <summary>Scan a seekable stream from byte zero. A caller may seek in the same stream between records.</summary>
     public static IEnumerable<MboxRecord> Scan(Stream input, CancellationToken token = default)
     {
-        if (!input.CanRead || !input.CanSeek) throw new ArgumentException("Lesbarer, positionierbarer Stream erforderlich.", nameof(input));
+        if (!input.CanRead || !input.CanSeek) throw new ArgumentException(T("The input stream must support reading and seeking.", "Lesbarer, positionierbarer Stream erforderlich."), nameof(input));
         token.ThrowIfCancellationRequested();
         if (input.Length == 0) yield break;
         var reader = new Lines(input, token);
@@ -65,8 +66,8 @@ public static partial class MboxScanner
                 var nested = InspectHeader(reader);
                 reader.Position = offset;
                 if (nested.StorageStatus)
-                    frame.Error ??= $"Trennzeile mit eigenem Speicherstatus bei Byte {start} innerhalb von Content-Length. Gesamten Bereich wegen möglicher Löschmarkierung isoliert.";
-                if (standard) frame.Ambiguity ??= $"Trennzeile bei Byte {start} innerhalb gültiger Content-Length. Grenzen kontrollieren.";
+                    frame.Error ??= T($"A separator at byte {start} has its own storage status within the declared Content-Length. Isolated the entire range because it may include deleted messages.", $"Trennzeile mit eigenem Speicherstatus bei Byte {start} innerhalb von Content-Length. Gesamten Bereich wegen möglicher Löschmarkierung isoliert.");
+                if (standard) frame.Ambiguity ??= T($"A separator at byte {start} falls within the declared Content-Length. Check the message boundaries.", $"Trennzeile bei Byte {start} innerhalb gültiger Content-Length. Grenzen kontrollieren.");
                 continue;
             }
 
@@ -80,9 +81,9 @@ public static partial class MboxScanner
                 if (frame != null)
                 {
                     if (standard)
-                        frame.Error ??= $"Möglicher Nachrichtenbeginn bei Byte {start} ohne erkennbaren Header. Bereich separat prüfen.";
+                        frame.Error ??= T($"Possible message start at byte {start} without a recognizable header. Check this range separately.", $"Möglicher Nachrichtenbeginn bei Byte {start} ohne erkennbaren Header. Bereich separat prüfen.");
                     else
-                        frame.Ambiguity ??= $"Nicht eindeutige From-Zeile bei Byte {start} als Text erhalten.";
+                        frame.Ambiguity ??= T($"Preserved the ambiguous From line at byte {start} as text.", $"Nicht eindeutige From-Zeile bei Byte {start} als Text erhalten.");
                 }
                 continue;
             }
@@ -92,11 +93,11 @@ public static partial class MboxScanner
             if (frame != null)
                 yield return frame.Finish(start, previousBlank, true);
             else if (start > 0)
-                yield return new MboxRecord(0, start, "", null, "Daten vor dem ersten erkennbaren MBOX-Trenner.");
+                yield return new MboxRecord(0, start, "", null, T("Data found before the first recognizable MBOX separator.", "Daten vor dem ersten erkennbaren MBOX-Trenner."));
 
             frame = new Frame(offset, envelope, header, standard);
             if (weak || header.Known == 0)
-                frame.Ambiguity = $"Trennzeile bei Byte {start} ohne übliche Leerzeile oder bekannte Kopfzeile. Grenze prüfen.";
+                frame.Ambiguity = T($"Separator at byte {start} lacks the usual blank line or a recognized header. Check the message boundary.", $"Trennzeile bei Byte {start} ohne übliche Leerzeile oder bekannte Kopfzeile. Grenze prüfen.");
             if (header.Body >= 0 && header.Length is long length)
             {
                 if (length <= input.Length - header.Body && IsBoundary(reader, header.Body + length))
@@ -112,7 +113,7 @@ public static partial class MboxScanner
         }
         token.ThrowIfCancellationRequested();
         if (frame == null)
-            yield return new MboxRecord(0, input.Length, "", null, "Kein gültiger MBOX-Trenner gefunden.");
+            yield return new MboxRecord(0, input.Length, "", null, T("No valid MBOX separator found.", "Kein gültiger MBOX-Trenner gefunden."));
         else
             yield return frame.Finish(input.Length, lastBlank, terminated);
     }
@@ -128,13 +129,13 @@ public static partial class MboxScanner
         public MboxRecord Finish(long end, long lastBlank, bool terminated)
         {
             var issues = new List<string>(3);
-            if (!standard) issues.Add("Abweichende MBOX-Trennzeile. Zuordnung prüfen.");
-            if (!terminated) issues.Add("Letzte Zeile ohne Zeilenumbruch. Vollständigkeit prüfen.");
-            if (LengthError) issues.Add("Content-Length ungültig oder widersprüchlich. Trennzeilen verwendet.");
+            if (!standard) issues.Add(T("Unusual MBOX separator. Check the message boundaries.", "Abweichende MBOX-Trennzeile. Zuordnung prüfen."));
+            if (!terminated) issues.Add(T("The final line has no line break. Check that the message is complete.", "Letzte Zeile ohne Zeilenumbruch. Vollständigkeit prüfen."));
+            if (LengthError) issues.Add(T("Invalid or inconsistent Content-Length. Used separator lines to identify messages.", "Content-Length ungültig oder widersprüchlich. Trennzeilen verwendet."));
             if (Ambiguity != null) issues.Add(Ambiguity);
             if (Quoted) issues.Add(BodyEnd.HasValue
-                ? "Maskierung mehrdeutig. Bei Content-Length bleiben >From-Zeilen unverändert."
-                : "Maskierte From-Zeile nach Thunderbird/mboxrd interpretiert.");
+                ? T("Ambiguous escaping. Lines starting with >From are preserved when Content-Length is valid.", "Maskierung mehrdeutig. Bei Content-Length bleiben >From-Zeilen unverändert.")
+                : T("Interpreted an escaped From line using Thunderbird/mboxrd rules.", "Maskierte From-Zeile nach Thunderbird/mboxrd interpretiert."));
             long payloadEnd = end;
             if (Error == null)
             {
@@ -171,14 +172,14 @@ public static partial class MboxScanner
             ReadOnlySpan<byte> line = reader.Line;
             if (reader.Position - offset > HeaderLimit || result.Fields >= 10000)
             {
-                result.Error = "Sicherheitsgrenze für Nachrichtenheader überschritten.";
+                result.Error = T("The message header exceeds the safety limit.", "Sicherheitsgrenze für Nachrichtenheader überschritten.");
                 return result;
             }
             if (line.IsEmpty)
             {
                 result.Body = reader.Position;
                 if (result.Fields == 0)
-                    result.Error = "Leerer Nachrichtenheader.";
+                    result.Error = T("Empty message header.", "Leerer Nachrichtenheader.");
                 result.EmptyRecord = result.Fields == 0 && (!reader.Next(reader.Position + PrefixLimit) || reader.Line.StartsWith("From "u8));
                 return result;
             }
@@ -186,7 +187,7 @@ public static partial class MboxScanner
             int colon = line.IndexOf((byte)':');
             if (colon <= 0 || line[..colon].ContainsAnyExceptInRange((byte)33, (byte)126))
             {
-                result.Error = "Ungültige Headerzeile oder fehlende Leerzeile vor dem Inhalt.";
+                result.Error = T("Invalid header line or missing blank line before the message body.", "Ungültige Headerzeile oder fehlende Leerzeile vor dem Inhalt.");
                 result.EmptyRecord = result.Fields == 0 && line.StartsWith("From "u8);
                 return result;
             }
@@ -209,7 +210,7 @@ public static partial class MboxScanner
                 result.Known++;
         }
         result.EmptyRecord = result.Fields == 0;
-        result.Error = "Header vor Dateiende unvollständig.";
+        result.Error = T("The file ends before the message header is complete.", "Header vor Dateiende unvollständig.");
         return result;
     }
 
@@ -291,7 +292,7 @@ public static partial class MboxScanner
     private static byte[] Raw(Stream input, long offset, long count)
     {
         if (count < 0 || count > Array.MaxLength || offset < 0 || offset > input.Length - count)
-            throw new InvalidDataException("Ungültiger oder zu großer Nachrichtenbereich.");
+            throw new InvalidDataException(T("The message range is invalid or too large.", "Ungültiger oder zu großer Nachrichtenbereich."));
         input.Position = offset;
         byte[] raw = GC.AllocateUninitializedArray<byte>((int)count);
         input.ReadExactly(raw);
@@ -321,7 +322,7 @@ public static partial class MboxScanner
             bufferStart = Position;
             if (stream.Position != Position) stream.Position = Position;
             count = stream.Read(buffer, 0, (int)Math.Min(Size - Position, buffer.Length));
-            if (count == 0) throw new EndOfStreamException("Quelldatei während der Analyse gekürzt.");
+            if (count == 0) throw new EndOfStreamException(T("The source file was truncated during analysis.", "Quelldatei während der Analyse gekürzt."));
             return buffer.AsSpan(0, count);
         }
 

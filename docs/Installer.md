@@ -1,6 +1,6 @@
 # Windows-Installation und Paketprüfung
 
-**MBOX2PST 0.8.0 für Windows 11 x64** · Pro Benutzer. Die Laufzeit muss im Publish-Ordner enthalten sein. Der MSI-Generator verwendet das in Windows enthaltene Windows-Installer-COM-Objekt und MakeCab. Es kommen keine zusätzlichen, zu lizenzierenden Installer-Werkzeuge zum Einsatz. Das Paket ist ohne ein bereitgestelltes Zertifikat unsigniert. Vor dem Ausführen Herkunft und SHA-256 anhand einer vertrauenswürdigen Kopie der Auslieferungsliste prüfen.
+**MBOX2PST 0.9.0 für Windows 11 x64** · Pro Benutzer. Die Laufzeit muss im Publish-Ordner enthalten sein. Der MSI-Generator verwendet das in Windows enthaltene Windows-Installer-COM-Objekt und MakeCab. Es kommen keine zusätzlichen, zu lizenzierenden Installer-Werkzeuge zum Einsatz. Das Paket ist ohne ein bereitgestelltes Zertifikat unsigniert. Vor dem Ausführen Herkunft und SHA-256 anhand einer vertrauenswürdigen Kopie der Auslieferungsliste prüfen.
 
 ## Installation und Wartung
 
@@ -21,7 +21,7 @@ Windows Installer übernimmt die Installation ohne selbst gestalteten Assistente
 Aus dem Projektstamm in PowerShell 7.4 oder neuer, x64, verwenden. Der Eingabeordner enthält nur die zu verteilenden Dateien einschließlich `MBOX2PST.exe`, `App.ico` und Lizenzhinweisen. Es werden auch Unterordner übernommen. Die Zieldatei muss neu sein und außerhalb des Eingabeordners liegen.
 
 ```powershell
-./tools/Package.ps1 -InputDir $publish -OutputFile $msi -Version 0.8.0
+./tools/Package.ps1 -InputDir $publish -OutputFile $msi -Version 0.9.0
 ./tools/Test-Install.ps1 -Msi $msi
 ```
 
@@ -44,4 +44,3 @@ Nachweis B für die Paketmechanik. Ein separates kleines WPF-Prüfprogramm mit U
 Lokale Rohprotokolle der Trockenprobe liegen unter `.work\independent\install-f29c89cfd35d4e8aa0f4e543aa3835cf`. Keine Prüfung einer frischen zweiten Windows-Installation.
 
 Microsoft-Quellen, abgerufen am 22.12.2026, zum Generator für Windows Installer 5.0. [Kompression und eingeschränkte Rechte](https://learn.microsoft.com/en-us/windows/win32/msi/word-count-summary), [Upgrade-Tabelle](https://learn.microsoft.com/en-us/windows/win32/msi/upgrade-table), [Ablauf der Standardaktionen](https://learn.microsoft.com/en-us/windows/win32/msi/suggested-installexecutesequence), [Entfernen der Vorversion im Update](https://learn.microsoft.com/en-us/windows/win32/msi/removeexistingproducts-action).
-

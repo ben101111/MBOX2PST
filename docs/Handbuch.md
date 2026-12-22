@@ -1,4 +1,6 @@
-# MBOX2PST 0.8.0 · Handbuch für IT-Administratoren
+# MBOX2PST 0.9.0 · Handbuch für IT-Administratoren
+
+Beim ersten Start ist Englisch eingestellt. Wählen Sie oben rechts **Deutsch**, um diese Anleitung mit den gewohnten Dateinamen zu verwenden. Die Auswahl wird unter `%LOCALAPPDATA%\MBOX2PST\language.txt` gespeichert. Die Kommandozeile startet unabhängig davon auf Englisch. Ergänzen Sie dort `--language de`. Vorhandene `Job.json` und `Auftrag.json` lassen sich in beiden Sprachen fortsetzen.
 
 **Funktionsfähige Entwicklungsversion für Tests mit Archivkopien.** Eine bestandene Prüfung bedeutet, dass die erzeugten Dateien lokal erneut lesbar waren und die jeweils geprüften Felder übereinstimmten. Die praktische Freigabe mit klassischem Outlook, ein echter Exchange-Online-Import und die Abnahme auf einem zweiten sauberen Windows-System stehen aus.
 

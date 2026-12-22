@@ -1,3 +1,4 @@
+using static MboxPst.Localization;
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -28,7 +29,7 @@ internal static partial class Mapping
                 h.Field.Equals("X-Mozilla-Status2", StringComparison.OrdinalIgnoreCase))
             {
                 if (!uint.TryParse(h.Value.Trim(), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var bits))
-                    throw new InvalidDataException("Mozilla-Status unlesbar. Löschstatus ungeklärt.");
+                    throw new InvalidDataException(T("Cannot read Mozilla status. The deletion status is unknown.", "Mozilla-Status unlesbar. Löschstatus ungeklärt."));
                 result |= bits;
             }
         if (headers["Status"]?.Contains('R') == true) result |= 1;
@@ -54,12 +55,12 @@ internal static partial class Mapping
                 DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var stamp) && stamp.Year >= 1602)
         {
             received = stamp;
-            warnings.Add("Nur MBOX-Zeit (UTC), mögliches Speicherdatum.");
+            warnings.Add(T("Only the MBOX timestamp (UTC) is available. It may show when the message was saved.", "Nur MBOX-Zeit (UTC), mögliches Speicherdatum."));
         }
-        if (!sent.HasValue) warnings.Add("Versandzeit unbekannt, Empfang als Ersatz.");
-        if (!received.HasValue) warnings.Add("Empfangszeit unbekannt, Versand als Ersatz.");
-        if (received < sent) warnings.Add("Empfang vor Versand.");
-        if (headers.Count(h => h.Id == HeaderId.Date) > 1) warnings.Add("Mehrere Date-Felder, erstes verwendet.");
+        if (!sent.HasValue) warnings.Add(T("Sent time unknown. Used the received time.", "Versandzeit unbekannt, Empfang als Ersatz."));
+        if (!received.HasValue) warnings.Add(T("Received time unknown. Used the sent time.", "Empfangszeit unbekannt, Versand als Ersatz."));
+        if (received < sent) warnings.Add(T("Received time is earlier than sent time.", "Empfang vor Versand."));
+        if (headers.Count(h => h.Id == HeaderId.Date) > 1) warnings.Add(T("Multiple Date headers. Used the first one.", "Mehrere Date-Felder, erstes verwendet."));
         return (sent ?? received, received ?? sent);
     }
 
@@ -67,27 +68,27 @@ internal static partial class Mapping
     {
         var warnings = new List<string>();
         var status = Status(m.Headers);
-        if ((status & 0x400) != 0) throw new InvalidDataException("Nur teilweise lokal gespeichert.");
+        if ((status & 0x400) != 0) throw new InvalidDataException(T("Only part of this message is stored locally.", "Nur teilweise lokal gespeichert."));
         var (sent, received) = Dates(m.Headers, envelope, warnings);
-        if (sent is null || received is null) throw new InvalidDataException("Kein belastbarer Zeitstempel.");
+        if (sent is null || received is null) throw new InvalidDataException(T("No reliable timestamp.", "Kein belastbarer Zeitstempel."));
         var from = m.From.Mailboxes.FirstOrDefault() ?? m.Sender;
-        if (from == null) warnings.Add("Absender nicht bestimmbar.");
+        if (from == null) warnings.Add(T("Cannot identify the sender.", "Absender nicht bestimmbar."));
         foreach (var field in new[] { "From", "To", "Cc", "Bcc", "Reply-To" })
         {
             var value = m.Headers[field];
             if (string.IsNullOrWhiteSpace(value)) continue;
             if (!InternetAddressList.TryParse(value, out var addresses) || !addresses.Mailboxes.Any() ||
                 addresses.Mailboxes.Any(x => !x.Address.Contains('@')) || m.Headers.Count(h => string.Equals(h.Field, field, StringComparison.OrdinalIgnoreCase)) > 1)
-                warnings.Add($"Uneindeutige Adressliste ({field}). Transportkopf prüfen.");
+                warnings.Add(T($"Ambiguous address list ({field}). Check the transport headers.", $"Uneindeutige Adressliste ({field}). Transportkopf prüfen."));
         }
         if (m.From.Mailboxes.Skip(1).Any() || (m.Sender != null && m.Sender.Address != from?.Address))
-            warnings.Add("Weitere Absender im Transportkopf.");
-        if (!string.IsNullOrWhiteSpace(m.Headers["X-Mozilla-Keys"])) warnings.Add("Schlagwörter nur im Transportkopf.");
+            warnings.Add(T("Additional senders appear in the transport headers.", "Weitere Absender im Transportkopf."));
+        if (!string.IsNullOrWhiteSpace(m.Headers["X-Mozilla-Keys"])) warnings.Add(T("Tags are preserved only in the transport headers.", "Schlagwörter nur im Transportkopf."));
         if (m.Headers.Contains("Importance") || m.Headers.Contains("Sensitivity") || m.Headers.Contains("X-Priority"))
-            warnings.Add("Wichtigkeit/Vertraulichkeit nur im Transportkopf.");
+            warnings.Add(T("Importance and sensitivity information is preserved only in the transport headers.", "Wichtigkeit/Vertraulichkeit nur im Transportkopf."));
         var special = path.Split('/').Last().ToLowerInvariant();
         bool draft = special is "drafts" or "entwürfe" || m.Headers["X-Unsent"] == "1";
-        if (draft && m.Headers["X-Unsent"] != "1") warnings.Add("Entwurf anhand des Ordnernamens erkannt.");
+        if (draft && m.Headers["X-Unsent"] != "1") warnings.Add(T("Draft status inferred from the folder name.", "Entwurf anhand des Ordnernamens erkannt."));
         var item = new MessageItem
         {
             Subject = m.Subject ?? "",
@@ -113,7 +114,7 @@ internal static partial class Mapping
         item.DisplayTo = AddRecipients(m.To, 1);
         Text(0x0E03, AddRecipients(m.Cc, 2));
         Text(0x0E02, AddRecipients(m.Bcc, 3));
-        if (item.Recipients.Count > 1000) throw new InvalidDataException("Über 1000 Empfänger.");
+        if (item.Recipients.Count > 1000) throw new InvalidDataException(T("More than 1,000 recipients.", "Über 1000 Empfänger."));
         if (from != null)
         {
             Text(0x0C1E, "SMTP"); Text(0x0064, "SMTP"); Text(0x5D01, from.Address); Text(0x5D02, from.Address);

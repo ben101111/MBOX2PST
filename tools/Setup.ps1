@@ -28,9 +28,9 @@ try {
     if ($LASTEXITCODE) {throw 'Check .NET SDK 10 installation and global.json.'}
     foreach($project in 'src/Desktop','src/Cli') {
         dotnet.exe restore $project --locked-mode
-        if ($LASTEXITCODE) {throw "Restore $project"}
+        if ($LASTEXITCODE) {throw "Dependency restore failed for $project."}
         dotnet.exe build $project --no-restore -c Release
-        if ($LASTEXITCODE) {throw "Build $project"}
+        if ($LASTEXITCODE) {throw "Build failed for $project."}
     }
     if ($Independent) {& ./tests/Independent/Install-Reader.ps1}
 }
