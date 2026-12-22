@@ -1,0 +1,14 @@
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\.work\rebuild-exact\src\Core\Core.csproj (in 139 ms).
+  Restored C:\Development\MBOX2PST\.work\rebuild-exact\src\Cli\Cli.csproj (in 139 ms).
+  Core -> C:\Development\MBOX2PST\.work\rebuild-exact\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Cli -> C:\Development\MBOX2PST\.work\rebuild-exact\src\Cli\bin\Release\net10.0\win-x64\MBOX2PST.Cli.dll
+  Cli -> C:\Development\MBOX2PST\.work\rebuild-exact\artifacts\QS3\Portable\
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\.work\rebuild-exact\src\Desktop\Desktop.csproj (in 126 ms).
+  1 of 2 projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\.work\rebuild-exact\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Desktop -> C:\Development\MBOX2PST\.work\rebuild-exact\src\Desktop\bin\Release\net10.0-windows\win-x64\MBOX2PST.dll
+  Desktop -> C:\Development\MBOX2PST\.work\rebuild-exact\artifacts\QS3\Portable\
+C:\Development\MBOX2PST\.work\rebuild-exact\artifacts\QS3
+SHA-256 Original 280, Neuaufbau 280, abweichend 12 CLI.md Core.dll Handbuch.md Installer.md MBOX2PST.Cli.dll MBOX2PST.dll MBOX2PST.exe Outlook.md Purview.md Lizenzen\Meziantou.txt Lizenzen\MimeKit.txt Lizenzen\PstBuilder.txt

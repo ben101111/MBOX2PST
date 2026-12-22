@@ -1,0 +1,31 @@
+
+Name        Version
+----        -------
+makecab.exe 5.0.1.1
+msiexec.exe 5.0.26100.9974
+git.exe     2.56.1.2
+pwsh.exe    7.7.0.0
+dotnet.exe  11.0.126.57004
+
+10.0.405
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\src\Core\bin\Release\net10.0\Core.dll
+  Desktop -> C:\Development\MBOX2PST\src\Desktop\bin\Release\net10.0-windows\MBOX2PST.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.54
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\src\Cli\Cli.csproj (in 182 ms).
+  1 of 2 projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\src\Core\bin\Release\net10.0\Core.dll
+  Cli -> C:\Development\MBOX2PST\src\Cli\bin\Release\net10.0\MBOX2PST.Cli.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.57

@@ -1,0 +1,92 @@
+VM    1920 × 1080 DIP, 96 dpi
+PNG   01-Start  1064 × 691, WPF 100 %
+PASS  Ohne Quelle gesperrt
+PASS  ThemeButton aktiv
+PNG   02-Dunkel  1064 × 691, WPF 100 %
+PASS  ThemeButton aktiv
+PASS  Find aktiv
+PASS  Keine lokalen Profile
+PNG   02-Profilsuche  1064 × 691, WPF 100 %
+VM    1920 × 1080 DIP, 96 dpi
+PASS  Doppelte Quelle unterdrückt
+PASS  Remove aktiv
+PASS  Quelle entfernt
+PNG   03-Quellen  1064 × 691, WPF 100 %
+PASS  Next aktiv
+PASS  Analyse fertig
+PNG   04-Ordner  1064 × 691, WPF 100 %
+PASS  None aktiv
+PASS  Keine Ordner gesperrt
+PASS  All aktiv
+PASS  Referenz enthält 14 Nachrichten
+PASS  Konto ausgeschaltet
+PASS  All aktiv
+PNG   05-Suche  1064 × 691, WPF 100 %
+PASS  PreviewButton aktiv
+PASS  Vorschau sichtbar
+PNG   06-Metadaten  1064 × 691, WPF 100 %
+PASS  ThemeButton aktiv
+PNG   07-Ordner-Dunkel  1064 × 691, WPF 100 %
+PASS  Next aktiv
+PNG   08-Ausgabe-Dunkel  1064 × 691, WPF 100 %
+PASS  ThemeButton aktiv
+PASS  Next aktiv
+PASS  Ziel im Quellordner blockiert
+PNG   09-Vorabfehler  1064 × 691, WPF 100 %
+PASS  Back aktiv
+PASS  Next aktiv
+PNG   10-Ausgabe-1366-100  1350 × 675, WPF 100 %
+PNG   10-Ausgabe-1920-125  1900 × 964, WPF 125 %
+PNG   10-Ausgabe-2560-150  2537 × 1301, WPF 150 %
+PNG   10-Ausgabe-3840-200  3808 × 1974, WPF 200 %
+PNG   10-Kompakt  764 × 486, WPF 100 %
+PNG   11-Ausgabe  1064 × 691, WPF 100 %
+PASS  Next aktiv
+PASS  Vorabprüfung erfolgreich
+PNG   12-Planung  1064 × 691, WPF 100 %
+PASS  Next aktiv
+PASS  Migration beendet
+PASS  Anzeige 14 Nachrichten
+PASS  Zwei Konto-PSTs
+PNG   13-Ergebnis  1064 × 691, WPF 100 %
+PASS  VerifyButton aktiv
+PASS  Folgeprüfung beendet
+PASS  Folgeprüfung erfolgreich
+PNG   14-Prüfung  1064 × 691, WPF 100 %
+PASS  VerifyButton aktiv
+PASS  Dateiänderung erkannt
+PNG   15-Manipulationshinweis  1064 × 691, WPF 100 %
+PASS  Quellbytes identisch
+VM    1920 × 1080 DIP, 96 dpi
+PASS  Next aktiv
+PASS  Große Analyse beendet
+PASS  Next aktiv
+PASS  Next aktiv
+PASS  Große Vorabprüfung erfolgreich
+PASS  Next aktiv
+PASS  Schreiben läuft
+PASS  Gemessener Durchsatz angezeigt
+PNG   16-Konvertierung  1064 × 691, WPF 100 %
+PASS  Next aktiv
+PASS  Pause bestätigt
+PNG   17-Pause  1064 × 691, WPF 100 %
+PASS  Next aktiv
+PASS  Fortgesetzt
+PASS  Cancel aktiv
+PASS  Abbruch beendet
+PASS  Kein Erfolg bei Abbruch
+PNG   18-Abbruch  1064 × 691, WPF 100 %
+VM    1920 × 1080 DIP, 96 dpi
+PASS  Next aktiv
+PASS  Defektes Archiv analysiert
+PNG   19-Analysehinweise  1064 × 691, WPF 100 %
+PASS  Next aktiv
+PASS  Next aktiv
+PASS  Vorabprüfung bei Schäden
+PASS  Next aktiv
+PASS  Verarbeitung defekter Nachrichten beendet
+PASS  Unvollständigkeit deutlich angezeigt
+PNG   20-Unvollständig  1064 × 691, WPF 100 %
+PASS  Next aktiv
+PASS  Neuer Auftrag mit frischem Fenster
+PASS  desktop workflow

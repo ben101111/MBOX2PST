@@ -12,3 +12,4 @@ artifacts/
 *.raw
 *.zip
 *.nupkg
+__pycache__/

@@ -1,0 +1,19 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\.work\rebuild-source\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Cli -> C:\Development\MBOX2PST\.work\rebuild-source\src\Cli\bin\Release\net10.0\win-x64\MBOX2PST.Cli.dll
+  Cli -> C:\Development\MBOX2PST\.work\rebuild-source\artifacts\QS2\Portable\
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\.work\rebuild-source\src\Desktop\Desktop.csproj (in 124 ms).
+  1 of 2 projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\.work\rebuild-source\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Desktop -> C:\Development\MBOX2PST\.work\rebuild-source\src\Desktop\bin\Release\net10.0-windows\win-x64\MBOX2PST.dll
+  Desktop -> C:\Development\MBOX2PST\.work\rebuild-source\artifacts\QS2\Portable\
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          1B6ACAB5F467FE8199F96825047CDD1BF215F52BFD9B1DF5649EA1D85028921F       C:\Development\MBOX2PST\.work\re…
+C:\Development\MBOX2PST\.work\rebuild-source\artifacts\QS2
+
+Abweichende Dateien beim Vergleich des Neuaufbaus aus Git-Archiv: 12 CLI.md Core.dll Handbuch.md Installer.md MBOX2PST.Cli.dll MBOX2PST.dll MBOX2PST.exe Outlook.md Purview.md Lizenzen\Meziantou.txt Lizenzen\MimeKit.txt Lizenzen\PstBuilder.txt
+Prüfsummen und Struktur gemäß Manifest geprüft. Vollständigkeit der Migration im Bericht kontrollieren.

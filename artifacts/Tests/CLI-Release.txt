@@ -1,0 +1,20 @@
+Prüfbereich C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a
+OK Exit 0 analyze samples/Profil
+OK Exit 0 analyze samples/Profil/Mail/A/Inbox samples/Profil/Mail/B/Inbox
+OK Exit 0 plan samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --split account
+OK Exit 0 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --split account --mailbox test@example.org --archive
+OK Exit 0 verify C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a\Migration-20261222-162119-68d5a907434c\Ergebnis
+OK Exit 0 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --folder A/Projekte --folder B/Inbox
+OK Exit 0 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --from 2014-01-01 --to 2016-12-31
+OK Exit 3 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --check structure
+OK Exit 4 convert samples/Fehler/Defekt --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --save-errors
+OK Exit 2 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --folder Unbekannt
+OK Exit 2 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --max-mib 0
+OK Exit 2 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --unknown
+OK Exit 2 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --from 2022-02-31
+OK Exit 2 convert samples/Profil --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a --output C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a
+OK Exit 1 convert samples/Profil --output samples/Profil
+OK Exit 1 verify C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a
+OK Exit 1 resume C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a\Migration-20261222-162119-68d5a907434c\Auftrag.json
+OK Exit 1 verify C:\Development\MBOX2PST\.work\desktop\cli\test-3fd7475a\Migration-20261222-162119-68d5a907434c\Ergebnis
+CLI-Funktionstests bestanden.

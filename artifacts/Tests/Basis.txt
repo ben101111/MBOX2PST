@@ -1,0 +1,4 @@
+C:\Development\MBOX2PST\.work\run-d38ea252
+Abgeschlossen C:\Development\MBOX2PST\.work\run-d38ea252\Migration-20261222-160159-81eadfb74b7b\Ergebnis 1000 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+{"count":1000,"length":786000,"analysis":0.0896219,"seconds":0.5514091,"check":0.1407047,"perSec":1813.5355401280103,"MiBs":1.3594045014768754,"cpuPercent":5.490195482809406,"averageWSMiB":49.649739583333336,"peakWSMiB":62.1640625,"temp":3479852,"output":3318784,"files":1}
+PASS Stress Bilanz

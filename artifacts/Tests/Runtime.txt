@@ -1,0 +1,21 @@
+You must install .NET to run this application.
+
+App: C:\Development\MBOX2PST\.work\no-host\MBOX2PST.Cli.exe
+Architecture: x64
+App host version: 10.0.16
+.NET location: Not found
+
+The following locations were searched:
+  Application directory:
+    C:\Development\MBOX2PST\.work\no-host\
+  Environment variable:
+    DOTNET_ROOT_X64 = C:\Development\MBOX2PST\.work\no-host
+
+Learn more:
+https://aka.ms/dotnet/app-launch-failed
+
+Download the .NET runtime:
+https://aka.ms/dotnet-core-applaunch?missing_runtime=true&arch=x64&rid=win-x64&os=win10&apphost_version=10.0.16
+Fehlende Laufzeit, Exit -2147450749
+Ordner 8 • Nachrichten 14
+Lokale Laufzeit, Exit 0

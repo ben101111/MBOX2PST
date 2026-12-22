@@ -1,0 +1,4 @@
+C:\Development\MBOX2PST\.work\run-a9514f96
+Abgeschlossen C:\Development\MBOX2PST\.work\run-a9514f96\Migration-20261222-160710-2e692221d2ec\Ergebnis 1000100 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+{"count":1000100,"length":574057400,"analysis":5.1095753,"seconds":89.6519446,"check":43.4276211,"perSec":11155.363159852754,"MiBs":6.106546834712487,"ioRead":19391081867,"ioWrite":3393393672,"cpuPercent":5.912622725196304,"averageWSMiB":97.63561386414254,"peakWSMiB":130.99609375,"temp":3069277251,"output":2643366912,"files":101}
+PASS Stress Bilanz

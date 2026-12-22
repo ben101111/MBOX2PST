@@ -1,0 +1,84 @@
+C:\Development\MBOX2PST\.work\run-cec7b409
+PASS T002-T008 Referenzprofil
+PASS T006 Analysezeitraum
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161845-9e1873f972bd\Ergebnis 14 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T009-T014 T019-T020 T022 T024 T026 MAPI-Inhalte
+PASS T046 T060 Wiederöffnung und sicherer Bericht
+PASS Purview 10 Spalten
+PASS T058 unverändert nach Erfolg
+Unvollständig C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161845-5decdc04c854\Ergebnis 2 / Abweichungen 0 / Fehler 1 / Ausgeschlossen 0
+PASS T028 T029 bytegenauer Rohbereich
+Unvollständig C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161845-6e9032380484\Ergebnis 16 / Abweichungen 0 / Fehler 1 / Ausgeschlossen 0
+PASS Mehrere Archive
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161846-f7cc0df6a72c\Ergebnis 14 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T035 Account
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161846-2a478d4e325c\Ergebnis 14 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T035 Year
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161846-ade70ad8ac0b\Ergebnis 14 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T035 TopFolder
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161846-ac177895092c\Ergebnis 2 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 12
+PASS Datumsfilter
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161846-ec545b7e1555\Ergebnis 2 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 12
+PASS Ordnerauswahl und Vorschau
+PASS Schutz Quellordner (Ziel außerhalb aller Quellordner wählen.)
+PASS Pfadschutz (Bitte einen gültigen Basisnamen mit 1–70 Zeichen ohne Pfad angeben.)
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161846-75be559707b8\Ergebnis 2 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 1
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161847-0be15c075da8\Ergebnis 3 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161847-0c9f5472a9aa\Ergebnis 1 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 2
+PASS T021 T027 Dubletten und intern gelöschte Mails
+PASS T042 Quelle nach Analyse verändert (Dateigröße geändert – C:\Development\MBOX2PST\.work\run-cec7b409\Box)
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161847-030f59e755d9\Ergebnis 11 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T035 Zielgröße
+PASS T045 absichtlich manipulierte PST (PST verändert – Archiv_001.pst)
+PASS T039 T067 Abbruch Konvertierung (The operation was canceled.)
+PASS T058 T068 unverändert nach Abbruch
+PASS T036 T057 Wiederanlauf ohne Anfügen
+PASS Wiederaufnahme abgeschlossener Aufträge gesperrt (Auftrag bereits abgeschlossen oder ungültig.)
+PASS T039 T067 Abbruch Prüfung (The operation was canceled.)
+PASS T058 T068 unverändert nach Abbruch
+PASS T036 T057 Wiederanlauf ohne Anfügen
+PASS Wiederaufnahme abgeschlossener Aufträge gesperrt (Auftrag bereits abgeschlossen oder ungültig.)
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161847-a1063e316ca9\Ergebnis 1 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T016 T069 100 gleichnamige Anlagen
+Unvollständig C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161847-340c0a430630\Ergebnis 18 / Abweichungen 0 / Fehler 1 / Ausgeschlossen 1
+PASS T035 Nachteilung trotz Dubletten und Fehlerbereich
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-fa270cd9e8ef\Ergebnis 0 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T005 Leere PST
+EMPTY=C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-fa270cd9e8ef\Ergebnis\Archiv_001.pst
+Unvollständig C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-4e95f6c258d7\Ergebnis 0 / Abweichungen 0 / Fehler 1 / Ausgeschlossen 0
+PASS Ungültiges Base64 isoliert
+Unvollständig C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-c4c0c9de41c0\Ergebnis 0 / Abweichungen 0 / Fehler 1 / Ausgeschlossen 0
+PASS Fehlerhaftes Quoted-Printable isoliert
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-38947c8cbf51\Ergebnis 1 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+PASS T018 PGP-Marker, Zusatzkopie
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-ad1dc6d37a23\Ergebnis 1 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+PASS T017 EML als Anlage
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-10ade2e9602d\Ergebnis 1 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-bfb58e8c0347\Ergebnis 1 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+PASS T023 unklarer Versand
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-bb3c0f6cbde2\Ergebnis 1 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-92e88224897c\Ergebnis 1 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+PASS T023 ungültige Uhrzeiten
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-8192dccdacfc\Ergebnis 1 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+PASS Nicht lesbare Empfänger
+Unvollständig C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-f2b17b13dd15\Ergebnis 0 / Abweichungen 0 / Fehler 1 / Ausgeschlossen 0
+PASS T070 tiefe MIME-Struktur erkannt
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-07d245f5b8db\Ergebnis 1 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T024 T025 Status bei Umbenennung Sent
+Mit Warnungen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161848-1ac7bcdc89b3\Ergebnis 1 / Abweichungen 1 / Fehler 0 / Ausgeschlossen 0
+PASS T024 T025 Status bei Umbenennung Drafts
+PASS T042 gleich lange Änderung vor Schreiben gesperrt (Quelle vor dem Schreiben verändert – C:\Development\MBOX2PST\.work\run-cec7b409\Postfach)
+PASS Abbruch vor Freigabe (The operation was canceled.)
+PASS T072 Aufräumen nach spätem Abbruch
+PASS Manipulierter DPAPI-Auftrag abgelehnt (Auftrag verändert oder anderes Windows-Benutzerkonto.)
+PASS T037 simulierter Platzbedarf über Kapazität (Speicherplatz knapp. Geschätzter Bedarf 62,500,033 MiB.)
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161849-830db8ac3f6b\Ergebnis 3 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161849-1386bd2fe1f6\Ergebnis 2 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T066 getrennte parallele Aufträge
+PASS T040 Prozessende mitten im Auftrag
+PASS T040 Neuaufbau nach Prozessende
+PASS T057 erneute Wiederaufnahme gesperrt (Auftrag bereits abgeschlossen oder ungültig.)
+PASS T038 Ziel ohne Schreibrecht (Access to the path 'C:\Development\MBOX2PST\.work\run-cec7b409\Gesperrt\.mbox-476a18b3af8a4f26a9446550026fdf80' is denied.)
+Abgeschlossen C:\Development\MBOX2PST\.work\run-cec7b409\Migration-20261222-161849-4224f8ca135a\Ergebnis 1 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+PASS T071 HTML ohne automatischen Bildabruf
+Regression beendet.

@@ -1,0 +1,6 @@
+Protokolle C:\Development\MBOX2PST\.work\independent\install-ff8c925a0b1a495aa7177019f9139c04
+Vorversion / Exit 0
+Installation / Exit 0
+Downgrade / Exit 1603
+Wiederholung / Exit 0
+Start erfolgreich /  / HWND 0

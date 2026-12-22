@@ -1,0 +1,7 @@
+Analyse 0/1 ΓÇó 0 Byte ΓÇó Hinweise 0 ΓÇó Fehler 0
+Analyse 0/1 ΓÇó 30.125.883 Byte ΓÇó Hinweise 0 ΓÇó Fehler 0
+Analyse 0/1 ΓÇó 107.117.371 Byte ΓÇó Hinweise 0 ΓÇó Fehler 0
+Planung 0/140000 ΓÇó 0 Byte ΓÇó Hinweise 0 ΓÇó Fehler 0
+Konvertierung 0/140000 ΓÇó 0 Byte ΓÇó Hinweise 0 ΓÇó Fehler 0
+Abgebrochen. Unvollst├ñndige Dateien nicht verwenden. F├╝r eine Wiederaufnahme die zugeh├╢rige Auftrag.json pr├╝fen.
+CTRL_C_EVENT True Exit 130

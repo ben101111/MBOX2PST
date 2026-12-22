@@ -1,0 +1,18 @@
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\src\Cli\Cli.csproj (in 188 ms).
+  Restored C:\Development\MBOX2PST\src\Core\Core.csproj (in 188 ms).
+  Core -> C:\Development\MBOX2PST\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Cli -> C:\Development\MBOX2PST\src\Cli\bin\Release\net10.0\win-x64\MBOX2PST.Cli.dll
+  Cli -> C:\Development\MBOX2PST\Release\Portable\
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\src\Desktop\Desktop.csproj (in 183 ms).
+  1 of 2 projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Desktop -> C:\Development\MBOX2PST\src\Desktop\bin\Release\net10.0-windows\win-x64\MBOX2PST.dll
+  Desktop -> C:\Development\MBOX2PST\Release\Portable\
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          40F95878A17791BC781F759C40B6A2081AF6A08981439B95C402D481644896FD       C:\Development\MBOX2PST\Release\…
+C:\Development\MBOX2PST\Release
+

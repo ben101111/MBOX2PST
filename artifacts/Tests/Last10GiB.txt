@@ -1,0 +1,4 @@
+C:\Development\MBOX2PST\.work\run-9b700f6b
+Mit Warnungen C:\Development\MBOX2PST\.work\run-9b700f6b\Migration-20261222-160927-dce49177bd2a\Ergebnis 125000 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+{"count":125000,"length":10909250000,"analysis":8.6973341,"seconds":491.9026768,"check":252.4727379,"perSec":254.11530755060937,"MiBs":21.15026412121952,"ioRead":204691307236,"ioWrite":22753506084,"cpuPercent":3.431946345021394,"averageWSMiB":95.36312087144309,"peakWSMiB":188.1640625,"temp":22667162857,"output":22613521408,"files":21}
+PASS Stress Bilanz

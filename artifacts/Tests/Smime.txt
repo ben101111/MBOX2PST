@@ -1,0 +1,2 @@
+PASS libpff 20261030 2 Original.eml and 2 smime.p7m byte comparisons
+PASS T018 S/MIME, Signatur mathematisch gültig, Entschlüsselung mit Testschlüssel, beide Testinhalte gleich. Keine Vertrauenskette oder Outlook-Prüfung.

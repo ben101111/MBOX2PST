@@ -1,0 +1,28 @@
+{
+  "libpff": "20261030",
+  "python": "3.14.11",
+  "source": {
+    "folders": 10,
+    "messages": 14,
+    "attachments": 3,
+    "differences": []
+  },
+  "sha256": "9FA3E0D12B1326841445073721A02484A489B431325ED46F00F083FF6DB5A53F",
+  "first_read": {
+    "folders": 10,
+    "messages": 14,
+    "attachments": 3,
+    "differences": []
+  },
+  "reopen": {
+    "folders": 10,
+    "messages": 14,
+    "attachments": 3,
+    "differences": []
+  },
+  "job": {
+    "entries": 14,
+    "differences": []
+  },
+  "passed": true
+}

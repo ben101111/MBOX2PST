@@ -1,0 +1,5 @@
+C:\Development\MBOX2PST\.work\run-ac18adc7
+Abgeschlossen C:\Development\MBOX2PST\.work\run-ac18adc7\Migration-20261222-161839-9788dbfca757\Ergebnis 125000 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+{"count":125000,"length":10909250000,"analysis":8.8476925,"seconds":489.355953,"check":243.0606339,"perSec":255.4377835473067,"MiBs":21.26033508425488,"ioRead":204692458917,"ioWrite":22754068438,"cpuPercent":4.029930156995556,"averageWSMiB":92.5784330940948,"peakWSMiB":180.23046875,"temp":22667721881,"output":22614081536,"files":24}
+PASS Stress Bilanz
+PASS Zielgröße je Teil eingehalten

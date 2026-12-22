@@ -1,0 +1,16 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Cli -> C:\Development\MBOX2PST\src\Cli\bin\Release\net10.0\win-x64\MBOX2PST.Cli.dll
+  Cli -> C:\Development\MBOX2PST\.work\first-release\Portable\
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Desktop -> C:\Development\MBOX2PST\src\Desktop\bin\Release\net10.0-windows\win-x64\MBOX2PST.dll
+  Desktop -> C:\Development\MBOX2PST\.work\first-release\Portable\
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          9524BF3BE0AE1356C4D2BC6186A68305E1DE97098CAA6E65321082936B11C33D       C:\Development\MBOX2PST\.work\fi…
+C:\Development\MBOX2PST\.work\first-release
+

@@ -1,0 +1,5 @@
+C:\Development\MBOX2PST\.work\run-239c5710
+Abgeschlossen C:\Development\MBOX2PST\.work\run-239c5710\Migration-20261222-162840-f46d6dbb2906\Ergebnis 500000 / Abweichungen 0 / Fehler 0 / Ausgeschlossen 0
+{"count":500000,"length":393000000,"analysis":2.8003668,"seconds":48.1183268,"check":23.9320498,"perSec":10391.051253261783,"MiBs":7.789007458747636,"ioRead":11778517861,"ioWrite":1925283052,"cpuPercent":6.155480166238864,"averageWSMiB":102.48597964211618,"peakWSMiB":136.11328125,"temp":1762868636,"output":1549977600,"files":50}
+PASS Stress Bilanz
+PASS Zielgröße je Teil eingehalten

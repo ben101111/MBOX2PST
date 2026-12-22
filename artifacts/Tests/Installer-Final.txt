@@ -1,0 +1,15 @@
+Protokolle C:\Development\MBOX2PST\.work\independent\install-9a90cdafa1134f5bb549b2aa6e572bd8
+Vorversion / Exit 0
+Installation / Exit 0
+Downgrade / Exit 1603
+Wiederholung / Exit 0
+Start erfolgreich / MBOX2PST   ·   Thunderbird-Archive konvertieren / HWND 3473472
+Abgeschlossen • Konvertiert 14 • Davon mit Hinweisen 0 • Ausgeschlossen 0 • Fehler 0
+Ergebnisordner C:\Development\MBOX2PST\.work\independent\install-9a90cdafa1134f5bb549b2aa6e572bd8\Migration-20261222-161947-abdda531f37f\Ergebnis
+Archiv_001.pst	14 Nachrichten	271.360 Byte	SHA-256 3AA66018E65776244D4706D596D16F658C620617E6E8FBBA1EDBE1F6DAB68CB8
+Prüfsummen und Struktur gemäß Manifest geprüft. Vollständigkeit der Migration im Bericht kontrollieren.
+Deinstallation / Exit 0
+Neuinstallation / Exit 0
+Entfernen / Exit 0
+PST unverändert / SHA-256 3AA66018E65776244D4706D596D16F658C620617E6E8FBBA1EDBE1F6DAB68CB8
+Installation, Wiederholung, Startmenü, Desktopoption, Start, Deinstallation und Erhalt der Testdatei bestanden.

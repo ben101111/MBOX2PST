@@ -1,0 +1,15 @@
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\src\Cli\Cli.csproj (in 182 ms).
+  1 of 2 projects are up-to-date for restore.
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `Cli` has no vulnerable packages given the current sources.
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `Desktop` has no vulnerable packages given the current sources.

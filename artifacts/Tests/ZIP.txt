@@ -1,0 +1,2 @@
+ZIP identisch, 280 Dateien
+Prüfsummen und Struktur gemäß Manifest geprüft. Vollständigkeit der Migration im Bericht kontrollieren.

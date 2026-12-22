@@ -1,0 +1,5 @@
+Testverzeichnis C:\Development\MBOX2PST\.work\parallel-febfa1a39c4a4b1aa5b0a4afc393d2b2
+{"round":1,"mode":"Serie","count":100000,"seconds":16.5989439,"meanBusyC":9.625,"busySamples":[2,10,3,17,3,5,7,3,14,20,32,3,14,5,11,5]}
+{"round":2,"mode":"Parallel","count":100000,"seconds":8.3305311,"meanBusyC":4.0,"busySamples":[7,1,3,4,1,7,6,3]}
+{"round":3,"mode":"Parallel","count":100000,"seconds":8.4373113,"meanBusyC":9.875,"busySamples":[8,1,6,5,3,30,23,3]}
+{"round":4,"mode":"Serie","count":100000,"seconds":16.6967859,"meanBusyC":4.25,"busySamples":[4,2,3,5,3,18,2,4,2,1,7,1,6,1,8,1]}

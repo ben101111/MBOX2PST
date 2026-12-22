@@ -1,0 +1,87 @@
+{
+  "Version": 1,
+  "Application": "MBOX2PST 0.8.0",
+  "Writer": "PstBuilder 1.3.0\u002Ba0d3f9c488f789c1f585f3c0d0083c9cd4bcd718",
+  "Reader": "1.0.4\u002Bd3486b2ca6ebab1345aa8dfe602e216673d3cc46",
+  "Mime": "5.2.0.0",
+  "FinishedUtc": "2026-12-22T16:28:37.1721901Z",
+  "VerificationSeconds": 1.1451785,
+  "Result": {
+    "Status": "Abgeschlossen",
+    "Directory": "C:\\Development\\MBOX2PST\\.work\\run-5ab9cddd\\Migration-20261222-162834-833f98d0050a\\Ergebnis",
+    "Files": [
+      {
+        "Name": "Archiv_001.pst",
+        "Bytes": 30999552,
+        "Count": 10000,
+        "Sha256": "61E487D6BB66B98D14EDA795F48705BD252D9F0FC5C32B952AF149B8BA2E88E3"
+      }
+    ],
+    "Converted": 10000,
+    "WithWarnings": 0,
+    "Excluded": 0,
+    "Failed": 0,
+    "Warnings": [],
+    "Elapsed": "00:00:02.7496076"
+  },
+  "Options": {
+    "SelectedPaths": [
+      "C:\\Development\\MBOX2PST\\.work\\run-5ab9cddd\\Archiv"
+    ],
+    "OutputFolder": "C:\\Development\\MBOX2PST\\.work\\run-5ab9cddd",
+    "BaseName": "Archiv",
+    "Split": 0,
+    "MaxMiB": 1024,
+    "RecoverDeleted": false,
+    "SaveErrors": false,
+    "Deduplicate": false,
+    "MapStandardFolders": false,
+    "Verification": 2,
+    "From": null,
+    "To": null,
+    "Customer": "",
+    "Project": "",
+    "Technician": "",
+    "TargetMailbox": "",
+    "TargetArchive": false
+  },
+  "Sources": [
+    {
+      "Box": 0,
+      "Source": "C:\\Development\\MBOX2PST\\.work\\run-5ab9cddd\\Archiv",
+      "Path": "C:\\Development\\MBOX2PST\\.work\\run-5ab9cddd\\Archiv",
+      "Segments": [
+        "run-5ab9cddd",
+        "Archiv"
+      ],
+      "Size": 7860000,
+      "Sha256": "D77FB39390D39A66ACE1AC3551BD7C67EE9106313DE5EFE7E400D20717D6AE15",
+      "Count": 10000,
+      "FirstUtc": "2013-03-05T13:17:26Z",
+      "LastUtc": "2013-03-05T13:17:26Z",
+      "Target": "run-5ab9cddd/Archiv",
+      "Selected": true,
+      "Warning": null
+    }
+  ],
+  "Manifest": {
+    "Version": 1,
+    "Job": "Migration-20261222-162834-833f98d0050a",
+    "Level": "Full",
+    "Files": [
+      {
+        "Name": "Archiv_001.pst",
+        "Bytes": 30999552,
+        "Count": 10000,
+        "Sha256": "61E487D6BB66B98D14EDA795F48705BD252D9F0FC5C32B952AF149B8BA2E88E3"
+      }
+    ],
+    "LedgerSha256": "73772A6938083EA6609432EA76EF987281689DC1B2C2293CB1D539FCB9C0B2CB",
+    "Total": 10000,
+    "Converted": 10000,
+    "WithWarnings": 0,
+    "Failed": 0,
+    "Excluded": 0,
+    "Attachments": 0
+  }
+}

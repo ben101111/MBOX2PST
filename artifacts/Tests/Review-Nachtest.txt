@@ -1,0 +1,79 @@
+Normal: Abgeschlossen, in=1, out=1, lost=0, doubtful=0
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Geändert und zurück IOException Quelle vor dem Schreiben verändert – C:\Development\MBOX2PST\.work\review\testdb56\mailbox\Box
+Fehlendes Datum: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:18:09.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Zeitzone: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:18:09.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Unvollständige Empfänger: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 0 0 15 'TEST-ORIGINAL  ' 
+Fehlende Bodyteile: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Einfacher Zeilenwechsel: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Falscher Schluss: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Unbekannter Charset: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 7 'Grüße  ' 
+Eingeschlossene Mail: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Gesendet: Abgeschlossen, in=1, out=1, lost=0, doubtful=0
+   Top of Personal Folders/mailbox/Gesendete Elemente Read, FromMe Nachricht 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Intl HTML: Abgeschlossen, in=1, out=1, lost=0, doubtful=0
+   Top of Personal Folders/mailbox/Inbox Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 0 '' 
+Fehlender Headerwechsel QP: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Falscher Anhang QP: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Fehlender Headerwechsel Base64: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Fehlerhafte Zeitzone +9999: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Inbox Read Nachricht 2013-03-05T13:18:09.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Defekte Gruppe: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Inbox Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Defekte Adresse: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Inbox Read Nachricht 2013-03-05T13:17:26.0000000Z 0 0 15 'TEST-ORIGINAL  ' 
+Unvollständige Anhänge: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Geändert und zurück Inhalt IOException Quelle vor dem Schreiben verändert – C:\Development\MBOX2PST\.work\review\testdb56\mailbox\Inbox
+SBD-Case: mailbox/Box,mailbox/Inbox,mailbox/Sent,mailbox/Inbox/Nested
+prefs.js and local MBOX in root 0 mailboxes 1 warnings
+Einfacher LF: Abgeschlossen, in=1, out=1, lost=0, doubtful=0
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Defekter Zahlenwert Status: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Korrekte Nachricht nach Defekt: Unvollständig, in=2, out=1, lost=1, doubtful=0
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Fehlender Bcc-Wert: Abgeschlossen, in=1, out=1, lost=0, doubtful=0
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Abweichende Date-Uhrzeit: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:18:09.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Ungewöhnliche Date-Sekunden: Mit Warnungen, in=1, out=1, lost=0, doubtful=1
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:18:09.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Unicode-Trennzeichen im Ordner: Abgeschlossen, in=1, out=1, lost=0, doubtful=0
+   Top of Personal Folders/mailbox/Box Read 🙂 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Zwei identische Kopien: Abgeschlossen, in=2, out=2, lost=0, doubtful=0
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 15 'TEST-ORIGINAL  ' 
+Übernahmefehler QP mitten im Segment: Unvollständig, in=1, out=0, lost=1, doubtful=0
+Valider QP-Umbruch: Abgeschlossen, in=1, out=1, lost=0, doubtful=0
+   Top of Personal Folders/mailbox/Box Read Nachricht 2013-03-05T13:17:26.0000000Z 1 0 20 'Testobjekt=Gueltig  ' 
+Spätabbruch Marker: Auftrag.json,Status.json
+Geändertes Ticket: Auftrag verändert oder anderes Windows-Benutzerkonto.
+Wiederaufnahme: Abgeschlossen Anzahl 1
+Zweite Wiederaufnahme: Auftrag bereits abgeschlossen oder ungültig.
+TIME 05 Mar 2013 14:17:26 +0100 => 2013-03-05T13:17:26.0000000Z
+TIME Wed, 24 Dec 14:17:26 +0100 => 
+TIME 01 Mar 2013 10:61 +0100 => 
+TIME 32 Mar 2013 14:17:26 +0100 => 
+TIME 29 Feb 2013 14:17:26 +0100 => 
+TIME 15 Mar 2013 03:17:26 EST => 2013-03-15T08:17:26.0000000Z
+TIME 15 Mar 2013 03:17:26 PDT => 2013-03-15T10:17:26.0000000Z
+TIME 15 Mar 2013 03:17:26 GMT => 2013-03-15T03:17:26.0000000Z
+TIME 15 Mar 2013 03:17:26 UTC => 2013-03-15T03:17:26.0000000Z
+TIME 15 Mar 2013 03:17:26 +0530 => 2013-03-14T21:47:26.0000000Z
+TIME 15 Mar 2013 03:17:26 -0330 => 2013-03-15T06:47:26.0000000Z
+TIME 15 Mar 2013 03:17:26 -0000 => 
+TIME 15 Mar 2013 03:17:26 => 
+TIME 15 Mar 2013 3:17 +0120 => 2013-03-15T01:57:00.0000000Z
+TIME 15 Mar 2013 03:17:26 +1400 => 2013-03-14T13:17:26.0000000Z
+TIME 15 Mar 2013 03:17:26 +1360 => 
+TIME 15 xxx 2013 03:17:26 +0100 => 
+TIME 15 Mar 13 03:17:26 +0100 => 2013-03-15T02:17:26.0000000Z
+TIME 15 Mar 2013 03:17:26 +0100 (CET) => 2013-03-15T02:17:26.0000000Z
+TIME 15 Mar 2013 03:17:26 +0100 +0200 => 
+TIME 15 Mar 2013 03:17:26 +0100 (comment) => 2013-03-15T02:17:26.0000000Z
+Zusätzliche PST erkannt: Bericht oder PST-Dateiliste weicht vom Manifest ab.
+Abweichende Berichtsmetrik erkannt: Bericht oder PST-Dateiliste weicht vom Manifest ab.
+Ergänzung im Ledger erkannt: Bilanz oder Nachrichtenprotokoll stimmt nicht mit Manifest überein.

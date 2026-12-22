@@ -1,0 +1,20 @@
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\.work\rebuild-pathmap\src\Core\Core.csproj (in 143 ms).
+  Restored C:\Development\MBOX2PST\.work\rebuild-pathmap\src\Cli\Cli.csproj (in 143 ms).
+  Core -> C:\Development\MBOX2PST\.work\rebuild-pathmap\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Cli -> C:\Development\MBOX2PST\.work\rebuild-pathmap\src\Cli\bin\Release\net10.0\win-x64\MBOX2PST.Cli.dll
+  Cli -> C:\Development\MBOX2PST\.work\rebuild-pathmap\artifacts\QS5\Portable\
+  Determining projects to restore...
+  Restored C:\Development\MBOX2PST\.work\rebuild-pathmap\src\Desktop\Desktop.csproj (in 124 ms).
+  1 of 2 projects are up-to-date for restore.
+  Core -> C:\Development\MBOX2PST\.work\rebuild-pathmap\src\Core\bin\Release\net10.0\win-x64\Core.dll
+  Desktop -> C:\Development\MBOX2PST\.work\rebuild-pathmap\src\Desktop\bin\Release\net10.0-windows\win-x64\MBOX2PST.dll
+  Desktop -> C:\Development\MBOX2PST\.work\rebuild-pathmap\artifacts\QS5\Portable\
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          4D10DFD42097E51B50DC93F5DCDA4CC507DC99B48F58C0AAC9B8AB0CA21557C0       C:\Development\MBOX2PST\.work\re…
+C:\Development\MBOX2PST\.work\rebuild-pathmap\artifacts\QS5
+
+SHA-256 Original 280, Neuaufbau 280, abweichend 0 
+Prüfsummen und Struktur gemäß Manifest geprüft. Vollständigkeit der Migration im Bericht kontrollieren.

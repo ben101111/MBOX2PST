@@ -1,0 +1,10 @@
+{"libpff": "20261030", "files": 24, "sum": 125000, "body_samples": 72, "length": 87000}
+
+Count             : 24
+Average           : 
+Sum               : 22614081536
+Maximum           : 959194112
+Minimum           : 
+StandardDeviation : 
+Property          : Length
+

@@ -1,0 +1,3 @@
+PASS  C:\Development\MBOX2PST\Release\Portable\MBOX2PST.exe  MBOX2PST   ·   Thunderbird-Archive konvertieren
+PASS  Ordner auswählen  8 von 8 Ordnern   ·   14 Nachrichten
+PASS  regulär beendet

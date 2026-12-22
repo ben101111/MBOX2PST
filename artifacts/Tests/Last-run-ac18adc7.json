@@ -1,0 +1,363 @@
+{
+  "Version": 1,
+  "Application": "MBOX2PST 0.8.0",
+  "Writer": "PstBuilder 1.3.0\u002Ba0d3f9c488f789c1f585f3c0d0083c9cd4bcd718",
+  "Reader": "1.0.4\u002Bd3486b2ca6ebab1345aa8dfe602e216673d3cc46",
+  "Mime": "5.2.0.0",
+  "FinishedUtc": "2026-12-22T16:26:39.3755119Z",
+  "VerificationSeconds": 243.0606339,
+  "Result": {
+    "Status": "Abgeschlossen",
+    "Directory": "C:\\Development\\MBOX2PST\\.work\\run-ac18adc7\\Migration-20261222-161839-9788dbfca757\\Ergebnis",
+    "Files": [
+      {
+        "Name": "Archiv_001.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "F3B90D62AE40363CD753E50AF14D4367D17857E189067C7333AAA63127281D03"
+      },
+      {
+        "Name": "Archiv_002.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "51369DB8109AD58EAC85A92D15048F797CFE1B316749F7C384879E01E3E80A09"
+      },
+      {
+        "Name": "Archiv_003.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "6C5DB90B12C069A8909AB644D520D8C40B9036AC282244E24EF8281CAFE4B026"
+      },
+      {
+        "Name": "Archiv_004.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "653F033005E1E82F59CEA10C6AC3E447FD8F6D0E042D0CC0A384D697E8DA9272"
+      },
+      {
+        "Name": "Archiv_005.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "260FA876DF4DCBC35B747D5D50112291C749667BCCA91E5CF45F6CCCA09DF4D4"
+      },
+      {
+        "Name": "Archiv_006.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "51B8AE9B2B880F37D270A4B63056DEC83E432ECEBCDC07426E8074870DE04B40"
+      },
+      {
+        "Name": "Archiv_007.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "AE3B7C328BB2A4836736A70753D959E5423965013ED438020C9C8E0D214DE20D"
+      },
+      {
+        "Name": "Archiv_008.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "D48A171790F3969577BCE2932F847F4EC7FAB80B27E06146D6D84F56EF1A662D"
+      },
+      {
+        "Name": "Archiv_009.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "B142AE280F2D38E4999E47ABFB40AD7613FFF30EAECD5137DBFD3A68E8BE098B"
+      },
+      {
+        "Name": "Archiv_010.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "DC72C651E1114C1E832F3F77CA1D6FB363D1CB22A35C10A1F751563C50006044"
+      },
+      {
+        "Name": "Archiv_011.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "D774A299E900A873001BB7489013C0CA7AC223F8BDFB37C7C77DF1BB5EB54BA9"
+      },
+      {
+        "Name": "Archiv_012.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "800A26D72B0A2138B0AF45DA6DAD9A96F791512043B0268022DD39D85EDA7155"
+      },
+      {
+        "Name": "Archiv_013.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "16638D263069643E2649DB19AFF14ECE665C0BC543F17F359FFB60E57968B4CA"
+      },
+      {
+        "Name": "Archiv_014.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "0D86B1ABB82DA6CA8C30678E2482CA02D19664A2846FC82FF9D4A4934A026FBC"
+      },
+      {
+        "Name": "Archiv_015.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "5C106A8A9ACD4B848CDEBF05739B5CFADA2BC8507910EF2BF2C6773AA3469199"
+      },
+      {
+        "Name": "Archiv_016.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "91E292A36A2F1F9A13BA4F8C5E2376E8EE8894A982AFD1600EAD0175A30A4A61"
+      },
+      {
+        "Name": "Archiv_017.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "5CBCDFBC778C1AA8B542FFC701F1E3998168765F73833CC2A903048A17F1FA5E"
+      },
+      {
+        "Name": "Archiv_018.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "D3F48D53F3514F7D910B24FE31CDEE46828D1238D2EBEFB1538F241880784138"
+      },
+      {
+        "Name": "Archiv_019.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "C68A73936E1FB5899D211B4D272A1691188BCE2CF979493EF1D7CF20F908DF1D"
+      },
+      {
+        "Name": "Archiv_020.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "68973F2D1E9404D74E8A504E90A3672F052C6E60C7014989F65A04C882961708"
+      },
+      {
+        "Name": "Archiv_021.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "3155D8CC5096042E2347161A566146F436AD211061287772F1773783D5DD1C69"
+      },
+      {
+        "Name": "Archiv_022.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "28469FB000BFD38D122B9C7916968F59CB3CA3804A7D04FC9681C3234F455CE5"
+      },
+      {
+        "Name": "Archiv_023.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "053FD586432A2DD3592D1BCB3779A268678A20D1EECF89875ECEA6C73DFE2230"
+      },
+      {
+        "Name": "Archiv_024.pst",
+        "Bytes": 552616960,
+        "Count": 3054,
+        "Sha256": "4E3E17B08948DEBD66B5E6424DF737B7C26816F29BA3986EC33EE076A0083DAE"
+      }
+    ],
+    "Converted": 125000,
+    "WithWarnings": 0,
+    "Excluded": 0,
+    "Failed": 0,
+    "Warnings": [],
+    "Elapsed": "00:08:00.1607366"
+  },
+  "Options": {
+    "SelectedPaths": [
+      "C:\\Development\\MBOX2PST\\.work\\run-ac18adc7\\Archiv"
+    ],
+    "OutputFolder": "C:\\Development\\MBOX2PST\\.work\\run-ac18adc7",
+    "BaseName": "Archiv",
+    "Split": 0,
+    "MaxMiB": 1024,
+    "RecoverDeleted": false,
+    "SaveErrors": false,
+    "Deduplicate": false,
+    "MapStandardFolders": false,
+    "Verification": 2,
+    "From": null,
+    "To": null,
+    "Customer": "",
+    "Project": "",
+    "Technician": "",
+    "TargetMailbox": "",
+    "TargetArchive": false
+  },
+  "Sources": [
+    {
+      "Box": 0,
+      "Source": "C:\\Development\\MBOX2PST\\.work\\run-ac18adc7\\Archiv",
+      "Path": "C:\\Development\\MBOX2PST\\.work\\run-ac18adc7\\Archiv",
+      "Segments": [
+        "run-ac18adc7",
+        "Archiv"
+      ],
+      "Size": 10909250000,
+      "Sha256": "1CFFBBA45C169CA2A874F65F5329A74AC4A3652FA566C0F2F95B1A2182372B0E",
+      "Count": 125000,
+      "FirstUtc": "2013-03-05T13:17:26Z",
+      "LastUtc": "2013-03-05T13:17:26Z",
+      "Target": "run-ac18adc7/Archiv",
+      "Selected": true,
+      "Warning": null
+    }
+  ],
+  "Manifest": {
+    "Version": 1,
+    "Job": "Migration-20261222-161839-9788dbfca757",
+    "Level": "Full",
+    "Files": [
+      {
+        "Name": "Archiv_001.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "F3B90D62AE40363CD753E50AF14D4367D17857E189067C7333AAA63127281D03"
+      },
+      {
+        "Name": "Archiv_002.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "51369DB8109AD58EAC85A92D15048F797CFE1B316749F7C384879E01E3E80A09"
+      },
+      {
+        "Name": "Archiv_003.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "6C5DB90B12C069A8909AB644D520D8C40B9036AC282244E24EF8281CAFE4B026"
+      },
+      {
+        "Name": "Archiv_004.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "653F033005E1E82F59CEA10C6AC3E447FD8F6D0E042D0CC0A384D697E8DA9272"
+      },
+      {
+        "Name": "Archiv_005.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "260FA876DF4DCBC35B747D5D50112291C749667BCCA91E5CF45F6CCCA09DF4D4"
+      },
+      {
+        "Name": "Archiv_006.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "51B8AE9B2B880F37D270A4B63056DEC83E432ECEBCDC07426E8074870DE04B40"
+      },
+      {
+        "Name": "Archiv_007.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "AE3B7C328BB2A4836736A70753D959E5423965013ED438020C9C8E0D214DE20D"
+      },
+      {
+        "Name": "Archiv_008.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "D48A171790F3969577BCE2932F847F4EC7FAB80B27E06146D6D84F56EF1A662D"
+      },
+      {
+        "Name": "Archiv_009.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "B142AE280F2D38E4999E47ABFB40AD7613FFF30EAECD5137DBFD3A68E8BE098B"
+      },
+      {
+        "Name": "Archiv_010.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "DC72C651E1114C1E832F3F77CA1D6FB363D1CB22A35C10A1F751563C50006044"
+      },
+      {
+        "Name": "Archiv_011.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "D774A299E900A873001BB7489013C0CA7AC223F8BDFB37C7C77DF1BB5EB54BA9"
+      },
+      {
+        "Name": "Archiv_012.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "800A26D72B0A2138B0AF45DA6DAD9A96F791512043B0268022DD39D85EDA7155"
+      },
+      {
+        "Name": "Archiv_013.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "16638D263069643E2649DB19AFF14ECE665C0BC543F17F359FFB60E57968B4CA"
+      },
+      {
+        "Name": "Archiv_014.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "0D86B1ABB82DA6CA8C30678E2482CA02D19664A2846FC82FF9D4A4934A026FBC"
+      },
+      {
+        "Name": "Archiv_015.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "5C106A8A9ACD4B848CDEBF05739B5CFADA2BC8507910EF2BF2C6773AA3469199"
+      },
+      {
+        "Name": "Archiv_016.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "91E292A36A2F1F9A13BA4F8C5E2376E8EE8894A982AFD1600EAD0175A30A4A61"
+      },
+      {
+        "Name": "Archiv_017.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "5CBCDFBC778C1AA8B542FFC701F1E3998168765F73833CC2A903048A17F1FA5E"
+      },
+      {
+        "Name": "Archiv_018.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "D3F48D53F3514F7D910B24FE31CDEE46828D1238D2EBEFB1538F241880784138"
+      },
+      {
+        "Name": "Archiv_019.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "C68A73936E1FB5899D211B4D272A1691188BCE2CF979493EF1D7CF20F908DF1D"
+      },
+      {
+        "Name": "Archiv_020.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "68973F2D1E9404D74E8A504E90A3672F052C6E60C7014989F65A04C882961708"
+      },
+      {
+        "Name": "Archiv_021.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "3155D8CC5096042E2347161A566146F436AD211061287772F1773783D5DD1C69"
+      },
+      {
+        "Name": "Archiv_022.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "28469FB000BFD38D122B9C7916968F59CB3CA3804A7D04FC9681C3234F455CE5"
+      },
+      {
+        "Name": "Archiv_023.pst",
+        "Bytes": 959194112,
+        "Count": 5302,
+        "Sha256": "053FD586432A2DD3592D1BCB3779A268678A20D1EECF89875ECEA6C73DFE2230"
+      },
+      {
+        "Name": "Archiv_024.pst",
+        "Bytes": 552616960,
+        "Count": 3054,
+        "Sha256": "4E3E17B08948DEBD66B5E6424DF737B7C26816F29BA3986EC33EE076A0083DAE"
+      }
+    ],
+    "LedgerSha256": "20B3E281BDAE5E2328318C34B583869AE3CA73F733A3194588AA7F9A30C2195F",
+    "Total": 125000,
+    "Converted": 125000,
+    "WithWarnings": 0,
+    "Failed": 0,
+    "Excluded": 0,
+    "Attachments": 0
+  }
+}
