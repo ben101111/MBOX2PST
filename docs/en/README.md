@@ -24,6 +24,7 @@ These guides cover version 0.8.0 for Windows 11 x64. Start with a synthetic prof
 | [Engineering review](review.md) | Thirteen findings, corrective actions and remaining risks. |
 | [Release assessment](release.md) | Supported scope, requirements and pending acceptance tests. |
 | [Third-party licenses](licenses.md) | Runtime packages, independent test tools and distribution considerations. |
+| [Project website](website.md) | Preview the English download page and prepare a GitHub Pages deployment. |
 
 ## Explore the source
 
