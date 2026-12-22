@@ -11,7 +11,8 @@ public static class ArchiveDiscovery
     private const string Imap = "IMAP. Offline-Bestand kann unvollständig sein. Nur lokal vorhandene Nachrichten sind prüfbar.";
     private static readonly HashSet<string> IgnoreFiles = new(Names)
     {
-        "prefs.js", "user.js", "logins.json", "key4.db", "cert9.db", "cookies.sqlite", "parent.lock",
+        "prefs.js", "user.js", "logins.json", "logins.db", "key4.db", "cert9.db", "cookies.sqlite", "parent.lock",
+        "encrypted-openpgp-passphrase.txt", "pkcs11.txt", "key3.db", "cert8.db", "signons.sqlite", "logins-backup.json",
         "panacea.dat", "popstate.dat", "msgFilterRules.dat", "filterlog.html", "training.dat",
         "feeds.json", "feeditems.json", "desktop.ini", "Thumbs.db"
     };
@@ -19,13 +20,15 @@ public static class ArchiveDiscovery
     private static bool Recoverable(Exception ex) => ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException;
 
     /// <summary>Registered local profile paths and fallback directories in the default Thunderbird location.</summary>
-    public static IReadOnlyList<string> FindProfiles()
+    public static IReadOnlyList<string> FindProfiles() =>
+        FindProfiles(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Thunderbird"));
+
+    internal static IReadOnlyList<string> FindProfiles(string root)
     {
-        string root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Thunderbird");
         var profiles = new SortedSet<string>(Names);
         void Register(string? value, bool relative)
         {
-            if (string.IsNullOrWhiteSpace(value)) return;
+            if (string.IsNullOrWhiteSpace(value) || (!relative && !Path.IsPathFullyQualified(value))) return;
             try
             {
                 string full = relative ? Path.GetFullPath(value, root) : Path.GetFullPath(value);
@@ -102,7 +105,14 @@ public static class ArchiveDiscovery
         {
             if (IsLink(source))
             {
-                Warnings.Add($"Verknüpfung oder Gerätep­fad wird nicht gelesen: {source}");
+                Warnings.Add($"Verknüpfung oder Gerätepfad wird nicht gelesen: {source}");
+                return;
+            }
+            for (string? dir = Directory.Exists(source) ? source : Path.GetDirectoryName(source);
+                 dir != null; dir = Path.GetDirectoryName(dir))
+            {
+                if (!IsManagedOutput(dir)) continue;
+                Warnings.Add($"Bereits erzeugtes Auftragsverzeichnis als Quelle gesperrt: {dir}");
                 return;
             }
             if (!Directory.Exists(source))
@@ -120,6 +130,17 @@ public static class ArchiveDiscovery
                 {
                     try { ReadPrefs(source, prefs); }
                     catch (Exception ex) when (Recoverable(ex)) { Warnings.Add($"Profilkonfiguration unvollständig: {prefs} ({ex.Message})"); }
+                    // This is a profile, not a general archive. Do not sample unrelated data at
+                    // its root, but make standalone exports and orphaned folder trees visible.
+                    foreach (string entry in Directory.EnumerateFileSystemEntries(source).Order(Names))
+                    {
+                        token.ThrowIfCancellationRequested();
+                        string name = Path.GetFileName(entry);
+                        if (IgnoreFiles.Contains(name) || name.StartsWith('.')) continue;
+                        if (Directory.Exists(entry) ? name.EndsWith(".sbd", StringComparison.OrdinalIgnoreCase)
+                            : (Path.GetExtension(name).ToLowerInvariant() is "" or ".mbox" or ".mbx"))
+                            Warnings.Add($"Mögliches Archiv direkt im Profilordner. Bei Bedarf separat auswählen: {entry}");
+                    }
                 }
                 if (Directory.Exists(mail)) Accounts(source, mail, false);
                 if (Directory.Exists(imap)) Accounts(source, imap, true);
@@ -127,6 +148,11 @@ public static class ArchiveDiscovery
             }
             else if (Names.Equals(Path.GetFileName(source), "Mail") || Names.Equals(Path.GetFileName(source), "ImapMail"))
                 Accounts(source, source, IsImap(source));
+            else if (source.EndsWith(".sbd", StringComparison.OrdinalIgnoreCase))
+            {
+                string parent = Path.GetDirectoryName(source) ?? source;
+                Walk(source, source, [Account(parent, Path.GetFileName(parent)), Path.GetFileName(source)[..^4]], IsImap(source));
+            }
             else Walk(source, source, [Account(source, Path.GetFileName(source))], IsImap(source));
         }
 
@@ -187,11 +213,13 @@ public static class ArchiveDiscovery
             if (IsLink(root)) { Warnings.Add($"Verknüpftes Kontenverzeichnis übersprungen: {root}"); return; }
             foreach (string dir in Directory.EnumerateDirectories(root).Order(Names))
             {
-                if (directories.Contains(dir)) continue;
+                if (directories.Contains(dir) || dir.EndsWith(".sbd", StringComparison.OrdinalIgnoreCase)) continue;
                 Walk(source, dir, [Account(dir, Path.GetFileName(dir))], imap);
             }
-            foreach (string path in Directory.EnumerateFiles(root).Order(Names))
-                Probe(source, path, [Account(root, Path.GetFileName(root)), Path.GetFileName(path)], imap);
+            // Some exports place mailboxes directly in Mail/ rather than account subdirectories.
+            if (Directory.EnumerateFiles(root).Any() ||
+                Directory.EnumerateDirectories(root).Any(d => d.EndsWith(".sbd", StringComparison.OrdinalIgnoreCase)))
+                Walk(source, root, [Account(root, Path.GetFileName(root))], imap);
         }
 
         private void Walk(string source, string dir, string[] parent, bool imap)
@@ -202,7 +230,9 @@ public static class ArchiveDiscovery
             try
             {
                 if (IsLink(dir)) { Warnings.Add($"Verknüpfung übersprungen: {dir}"); return; }
-                if (Directory.Exists(Path.Combine(dir, "cur")) && (Directory.Exists(Path.Combine(dir, "tmp")) || Directory.Exists(Path.Combine(dir, "new"))))
+                if (IsManagedOutput(dir)) { Warnings.Add($"Bereits erzeugtes Auftragsverzeichnis übersprungen: {dir}"); return; }
+                if (Directory.Exists(Path.Combine(dir, "cur")) && (Directory.Exists(Path.Combine(dir, "tmp"))
+                    || Directory.Exists(Path.Combine(dir, "new")) || File.Exists(dir + ".msf")))
                 {
                     Warnings.Add($"Maildir wird nicht unterstützt: {dir}");
                     return;
@@ -224,6 +254,11 @@ public static class ArchiveDiscovery
                     bool sbd = name.EndsWith(".sbd", StringComparison.OrdinalIgnoreCase);
                     if (sbd) name = name[..^4];
                     bool paired = sbd && File.Exists(child[..^4]);
+                    if (paired && siblings.TryGetValue(name, out string? exactName) && name != exactName)
+                    {
+                        Warnings.Add($"Schreibweise an Partnerdatei angepasst. {child} → {exactName}.");
+                        name = exactName;
+                    }
                     if (!paired && !siblings.Add(name))
                     {
                         string original = name;
@@ -261,14 +296,20 @@ public static class ArchiveDiscovery
                 if (IsLink(path)) { Warnings.Add($"Verknüpfung übersprungen: {path}"); return false; }
                 if (!files.Add(path)) { Warnings.Add($"Quelle bereits berücksichtigt: {path}"); return false; }
                 using var input = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-                bool probable = direct || ext is "" or ".mbox" or ".mbx" || File.Exists(path + ".msf") || Directory.Exists(path + ".sbd");
+                bool probable = direct || ext is ".mbox" or ".mbx" || File.Exists(path + ".msf") || Directory.Exists(path + ".sbd");
                 byte[] sample = new byte[(int)Math.Min(input.Length, 64 * 1024)];
                 input.ReadExactly(sample);
                 string? warning = imap ? Imap : null;
                 if (!sample.AsSpan().StartsWith("From "u8))
                 {
-                    if (sample.Length == 0 && probable) { /* Valid empty mailbox. */ }
-                    else if (sample.AsSpan().IndexOf("\nFrom "u8) >= 0 || sample.AsSpan().IndexOf("\rFrom "u8) >= 0 || probable)
+                    if (sample.Length == 0 && (probable || ext == "")) { /* Valid empty mailbox. */ }
+                    else if (ext == ".eml")
+                    {
+                        Warnings.Add($"EML-Einzeldatei statt MBOX. Ausgelassen: {path}");
+                        return false;
+                    }
+                    else if (sample.AsSpan().IndexOf("\nFrom "u8) >= 0 || sample.AsSpan().IndexOf("\rFrom "u8) >= 0 || probable
+                        || (ext == "" && !sample.AsSpan().Contains((byte)0)))
                         warning = $"MBOX-Anfang nicht eindeutig. Inhalt prüfen. {warning}".Trim();
                     else
                     {
@@ -301,11 +342,19 @@ public static class ArchiveDiscovery
 
     private static bool IsImap(string path) => path.Split(Path.DirectorySeparatorChar).Contains("ImapMail", Names);
 
+    private static bool IsManagedOutput(string dir) =>
+        (File.Exists(Path.Combine(dir, "Auftrag.json")) && (File.Exists(Path.Combine(dir, "Status.json"))
+            || Directory.Exists(Path.Combine(dir, "Ergebnis")) || Directory.Exists(Path.Combine(dir, "Unvollständig"))))
+        || (File.Exists(Path.Combine(dir, "Integritaet.json")) && File.Exists(Path.Combine(dir, "Nachrichten.jsonl")));
+
     private static bool IsLink(string path)
     {
         if (path.StartsWith(@"\\?\", StringComparison.Ordinal) || path.StartsWith(@"\\.\", StringComparison.Ordinal)
             || path.AsSpan(Path.GetPathRoot(path)?.Length ?? 0).Contains(':')) return true;
-        for (string? item = path; item != null; item = Path.GetDirectoryName(item))
+        // Check the ancestors first to avoid stepping into an indirect UNC path via a junction.
+        var chain = new Stack<string>();
+        for (string? item = path; item != null; item = Path.GetDirectoryName(item)) chain.Push(item);
+        foreach (string item in chain)
             if ((File.GetAttributes(item) & FileAttributes.ReparsePoint) != 0) return true;
         return false;
     }

@@ -59,6 +59,13 @@ public static partial class MboxScanner
             bool standard = !reader.Truncated && EnvelopePattern().IsMatch(envelope);
             if (frame?.BodyEnd > start)
             {
+                // A plausible mboxcl2 body may itself contain a full message. A contradictory
+                // storage status could, however, be the deletion flag of a second record.
+                // Never let an incorrect Content-Length leak this into an ordinary PST body.
+                var nested = InspectHeader(reader);
+                reader.Position = offset;
+                if (nested.StorageStatus)
+                    frame.Error ??= $"Trennzeile mit eigenem Speicherstatus bei Byte {start} innerhalb von Content-Length. Gesamten Bereich wegen möglicher Löschmarkierung isoliert.";
                 if (standard) frame.Ambiguity ??= $"Trennzeile bei Byte {start} innerhalb gültiger Content-Length. Grenzen kontrollieren.";
                 continue;
             }
@@ -66,7 +73,7 @@ public static partial class MboxScanner
             Header header = InspectHeader(reader);
             reader.Position = offset;
             // Do not turn arbitrary unescaped body text into two messages.
-            bool separator = start == 0 || (standard && (header.Fields > 0 || header.EmptyRecord))
+            bool separator = start == 0 || header.StorageStatus || (standard && (header.Fields > 0 || header.EmptyRecord))
                 || (header.Known >= 2 && (blankBefore || envelope.StartsWith("From - ", StringComparison.Ordinal) || envelope.Contains('@')));
             if (!separator)
             {
@@ -80,6 +87,7 @@ public static partial class MboxScanner
                 continue;
             }
 
+            bool weak = frame != null && !blankBefore && !frame.BodyEnd.HasValue && !header.StorageStatus;
             token.ThrowIfCancellationRequested();
             if (frame != null)
                 yield return frame.Finish(start, previousBlank, true);
@@ -87,6 +95,8 @@ public static partial class MboxScanner
                 yield return new MboxRecord(0, start, "", null, "Daten vor dem ersten erkennbaren MBOX-Trenner.");
 
             frame = new Frame(offset, envelope, header, standard);
+            if (weak || header.Known == 0)
+                frame.Ambiguity = $"Trennzeile bei Byte {start} ohne übliche Leerzeile oder bekannte Kopfzeile. Grenze prüfen.";
             if (header.Body >= 0 && header.Length is long length)
             {
                 if (length <= input.Length - header.Body && IsBoundary(reader, header.Body + length))
@@ -146,6 +156,7 @@ public static partial class MboxScanner
         public long? Length;
         public int Fields;
         public int Known;
+        public bool StorageStatus;
         public bool BadLength;
         public bool EmptyRecord;
         public string? Error;
@@ -181,6 +192,8 @@ public static partial class MboxScanner
             }
             result.Fields++;
             ReadOnlySpan<byte> key = line[..colon];
+            if (key.EqualsLower("x-mozilla-status"u8) || key.EqualsLower("x-mozilla-status2"u8)
+                || key.EqualsLower("x-status"u8)) result.StorageStatus = true;
             if (key.EqualsLower("content-length"u8))
             {
                 var value = line[(colon + 1)..].Trim((byte)' ').Trim((byte)9);

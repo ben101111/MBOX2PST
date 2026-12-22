@@ -1,0 +1,67 @@
+OK genauer Inhalt und Terminator
+OK Rohdaten inklusive Füllzeile
+OK genauer Inhalt und Terminator
+OK Rohdaten inklusive Füllzeile
+OK T001 Byteposition und Grenzen
+OK genauer Inhalt und Terminator
+OK Rohdaten inklusive Füllzeile
+OK genauer Inhalt und Terminator
+OK Rohdaten inklusive Füllzeile
+OK T001 Byteposition und Grenzen
+OK genauer Inhalt und Terminator
+OK Rohdaten inklusive Füllzeile
+OK genauer Inhalt und Terminator
+OK Rohdaten inklusive Füllzeile
+OK T001 Byteposition und Grenzen
+OK T030 From im Text bleibt erhalten
+OK T030 From im Text bleibt erhalten
+OK T030 From im Text bleibt erhalten
+OK T030 From im Text bleibt erhalten
+OK mboxrd entschärft genau eine Ebene
+OK mboxo nur einfache Maskierung
+OK mboxcl2 Länge vor eingebettetem Trenner
+OK T028 defekte Längenangabe ignoriert
+OK T028 defekte Längenangabe ignoriert
+OK T028 defekte Längenangabe ignoriert
+OK T028 defekte Längenangabe ignoriert
+OK T028 defekte Längenangabe ignoriert
+OK T027 Content-Length mit eingeschlossenem Status isoliert X-Mozilla-Status: 0008
+OK T027 Content-Length mit eingeschlossenem Status isoliert x-mozilla-status2: 00200000
+OK T027 Content-Length mit eingeschlossenem Status isoliert X-Status: D
+OK T029 keine abschließende Leerzeile
+OK T030 fehlende Trennleerzeile wird gemeldet
+OK T027 schwacher Trenner mit Löschstatus separat behandelt
+OK T028 kaputter Anfang, leere Nachricht und defekter Header
+OK Sicherheitslimit meldet sehr große Header
+OK sehr lange Textzeile
+OK T002 T003 T004 T005 T007 T008 T031 Profil, Konten, Leerordner, sbd, Unicode ohne Index
+OK 14 lesbare Quellnachrichten im Sollbestand
+OK T058 alle Profil-Hashes identisch nach Analyse
+OK Hardlink angelegt
+OK T044 verwaister leerer .sbd-Ordner und doppelte Auswahl
+OK T044 gleichnamige Konten getrennt, MBOX mit beliebiger Endung
+OK T032 Quellenwarnung IMAP
+OK T032 Quellenwarnung Index
+OK T032 Quellenwarnung Maildir
+OK T032 Quellenwarnung Externer Kontenpfad
+OK Hardlink-Duplikat gemeldet
+OK T038 gesperrte Quelle wird gemeldet
+OK T043 Pfad über 260 Zeichen
+OK T068 keine erneute Übernahme von Arbeits- und Ergebnisdateien
+OK T002 profilspezifische INI-Pfade und Rückfall auf lokales Profilverzeichnis
+OK T002 auf potenzielle MBOX direkt im Profilordner hinweisen
+OK T004 exportierter Mail-Ordner ohne Konto mit abweichender Schreibweise der .sbd-Partnerdatei
+OK T058 Hash nach Abbruch
+OK Inhalt bei #10000
+OK Inhalt bei #20000
+OK Inhalt bei #30000
+OK Inhalt bei #40000
+OK Inhalt bei #50000
+OK Inhalt bei #60000
+OK Inhalt bei #70000
+OK Inhalt bei #80000
+OK Inhalt bei #90000
+OK Inhalt bei #100000
+MBOX scan only 4505600000 bytes, 100000 messages, 1.081 s, 3974.8 MiB/s, 92523.8 msg/s, peak WS 106.3 MiB, managed alloc 32.0 MiB, CPU 1.02 s
+OK T033 T034 physische MBOX >4 GiB, alle Positionen geprüft
+PASS 65 assertions

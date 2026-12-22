@@ -11,5 +11,6 @@
     <PackageReference Include="PstBuilder" Version="1.3.0" />
     <PackageReference Include="MimeKit.Core" Version="5.2.0" />
     <PackageReference Include="Meziantou.Framework.Email" Version="1.0.4" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.16" />
   </ItemGroup>
 </Project>

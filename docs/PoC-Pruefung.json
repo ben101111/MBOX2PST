@@ -1,0 +1,69 @@
+{
+  "libpff": "20261030",
+  "python": "3.14.11",
+  "Mail.pst": {
+    "sha256": "4F7F50ECF4E746A43C37401437C31B263F8ECC76106988A9B0577B246B7EDA56",
+    "initial": {
+      "folders": 10,
+      "messages": 14,
+      "attachments": 3,
+      "differences": []
+    },
+    "reopen": {
+      "folders": 10,
+      "messages": 14,
+      "attachments": 3,
+      "differences": []
+    }
+  },
+  "Fehler.pst": {
+    "sha256": "386C23DE75EECE11EC915B570DC0C3CFBA45CF55B1B67FC99F6A07CD832D6AFE",
+    "initial": {
+      "folders": 1,
+      "messages": 2,
+      "attachments": 1,
+      "differences": []
+    },
+    "reopen": {
+      "folders": 1,
+      "messages": 2,
+      "attachments": 1,
+      "differences": []
+    }
+  },
+  "Gross.pst": {
+    "sha256": "406B1B0ED6A21CBD35630E8A99A229C4FEF35033C4BE293B57CE7BDE27373D0F",
+    "initial": {
+      "differences": [],
+      "attachments": [
+        {
+          "name": "gross.bin",
+          "size": 16777216,
+          "sha256": "E180DC137E701593AF24743C3B4C9C288598DB0789F01DDC2EF331DA40ACB7C2",
+          "cid": ""
+        }
+      ]
+    },
+    "reopen": {
+      "differences": [],
+      "attachments": [
+        {
+          "name": "gross.bin",
+          "size": 16777216,
+          "sha256": "E180DC137E701593AF24743C3B4C9C288598DB0789F01DDC2EF331DA40ACB7C2",
+          "cid": ""
+        }
+      ]
+    }
+  },
+  "Alternative.pst": {
+    "sha256": "5FF93A9DA783A360BF8E8A974AF3A0E8A5003523A865122669F90ADD7716ADDF",
+    "initial": {
+      "read_error": "pypff_file_open: unable to open file. libpff_name_to_id_map_read: missing name to id map class identifiers data.  libpff_internal_file_open_read: unable to read name to id map.  libpff_file_open_file_io_handle: unable to read from file handle."
+    },
+    "reopen": {
+      "read_error": "pypff_file_open: unable to open file. libpff_name_to_id_map_read: missing name to id map class identifiers data.  libpff_internal_file_open_read: unable to read name to id map.  libpff_file_open_file_io_handle: unable to read from file handle."
+    }
+  },
+  "all_readers_passed": false
+}
