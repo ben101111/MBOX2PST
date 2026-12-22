@@ -1,0 +1,4 @@
+* text=auto
+samples/** -text
+*.ico binary
+*.png binary
