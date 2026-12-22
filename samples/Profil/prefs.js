@@ -1,0 +1,12 @@
+user_pref("mail.accountmanager.accounts", "account1,account2");
+user_pref("mail.accountmanager.localfoldersserver", "server1");
+user_pref("mail.account.account1.server", "server1");
+user_pref("mail.account.account2.server", "server2");
+user_pref("mail.server.server1.type", "none");
+user_pref("mail.server.server2.type", "pop3");
+user_pref("mail.server.server1.hostname", "local.example.org");
+user_pref("mail.server.server2.hostname", "pop.example.org");
+user_pref("mail.server.server1.name", "A");
+user_pref("mail.server.server2.name", "B");
+user_pref("mail.server.server1.directory-rel", "[ProfD]Mail/A");
+user_pref("mail.server.server2.directory-rel", "[ProfD]Mail/B");

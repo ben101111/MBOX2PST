@@ -1,0 +1,34 @@
+From - Wed Mar 05 13:18:09 2025
+X-Mozilla-Status: 0001
+X-Mozilla-Status2: 00000000
+Received: from sender.example.org by mx.example.org; Wed, 05 Mar 2025 13:18:09 +0000
+Date: Wed, 05 Mar 2025 14:17:26 +0100
+From: =?UTF-8?B?QWxleCBXZWnDnw==?= <alex@example.org>
+To: <team@example.org>, Kim <kim@example.org>
+Cc: Jo <jo@example.org>
+Bcc: Marie <marie@example.org>
+Subject: =?UTF-8?B?SmFocmVzYmVyaWNodCAyMDI1IOKAkyBLw7ZsbiDmnbHkuqw=?=
+Message-ID: <mail-2025@example.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+UHLDvGZ1bmcgMjAyNSDigJMgZsO8bmYgR3LDvMOfZQ==
+
+From - Thu Mar 05 19:18:09 2026
+X-Mozilla-Status: 0000
+X-Mozilla-Status2: 00000000
+Received: from sender.example.org by mx.example.org; Thu, 05 Mar 2026 19:18:09 +0000
+Date: Thu, 05 Mar 2026 14:17:26 -0500
+From: =?UTF-8?B?QWxleCBXZWnDnw==?= <alex@example.org>
+To: <team@example.org>, Kim <kim@example.org>
+Cc: Jo <jo@example.org>
+Bcc: Marie <marie@example.org>
+Subject: =?UTF-8?B?SmFocmVzYmVyaWNodCAyMDI2IOKAkyBLw7ZsbiDmnbHkuqw=?=
+Message-ID: <mail-2026@example.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+UHLDvGZ1bmcgMjAyNiDigJMgZsO8bmYgR3LDvMOfZQ==
+

@@ -1,0 +1,344 @@
+{
+  "folders": [
+    "A",
+    "B",
+    "A/Inbox",
+    "A/Projekte",
+    "A/Projekte/München",
+    "A/Projekte/München/東京",
+    "A/Leer",
+    "B/Inbox",
+    "B/Sent",
+    "B/Archiv"
+  ],
+  "messages": [
+    {
+      "folder": "A/Inbox",
+      "subject": "Jahresbericht 2013 – Köln 東京",
+      "id": "<mail-2013@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2013-03-05T13:17:26Z",
+      "received": "2013-03-05T13:18:09Z",
+      "read": true,
+      "body": "Grüße aus Köln",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "A/Inbox",
+      "subject": "Jahresbericht 2014 – Köln 東京",
+      "id": "<mail-2014@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2014-03-05T19:17:26Z",
+      "received": "2014-03-05T19:18:09Z",
+      "read": false,
+      "body": "Prüfung 2014 – fünf Grüße",
+      "html": "<html><body><p>Prüfung 2014 – fünf Grüße</p><img src=\"cid:bild@example.org\"></body></html>",
+      "attachments": [
+        {
+          "name": "pixel.png",
+          "size": 68,
+          "sha256": "431CED6916A2A21A156E38701AFE55BBD7F88969FBBFC56D7FE099D47F265460",
+          "cid": "bild@example.org"
+        }
+      ]
+    },
+    {
+      "folder": "A/Projekte/München",
+      "subject": "Jahresbericht 2015 – Köln 東京",
+      "id": "<mail-2015@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2015-03-05T08:47:26Z",
+      "received": "2015-03-05T08:48:09Z",
+      "read": true,
+      "body": "Prüfung 2015 – fünf Grüße",
+      "html": "",
+      "attachments": [
+        {
+          "name": "daten.bin",
+          "size": 256,
+          "sha256": "40AFF2E9D2D8922E47AFD4648E6967497158785FBD1DA870E7110266BF944880",
+          "cid": ""
+        },
+        {
+          "name": "notiz.txt",
+          "size": 17,
+          "sha256": "1520AF330DF585795EB68C2860303E32CC16070A6B762DAF9231E1EDF7FDB8FD",
+          "cid": ""
+        }
+      ]
+    },
+    {
+      "folder": "A/Projekte/München/東京",
+      "subject": "Jahresbericht 2016 – Köln 東京",
+      "id": "<mail-2016@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2016-03-05T12:17:26Z",
+      "received": "2016-03-05T12:18:09Z",
+      "read": false,
+      "body": "Sonderpreis 10 €",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "A/Projekte/München/東京",
+      "subject": "Jahresbericht 2017 – Köln 東京",
+      "id": "<mail-2017@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2017-03-05T13:17:26Z",
+      "received": "2017-03-05T13:18:09Z",
+      "read": true,
+      "body": "Angebot über 25 €",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "A/Projekte/München/東京",
+      "subject": "Jahresbericht 2018 – Köln 東京",
+      "id": "<mail-2018@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2018-03-05T19:17:26Z",
+      "received": "2018-03-05T19:18:09Z",
+      "read": false,
+      "body": "Prüfung 2018 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "A/Projekte/München/東京",
+      "subject": "Jahresbericht 2019 – Köln 東京",
+      "id": "<mail-2019@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2019-03-05T08:47:26Z",
+      "received": "2019-03-05T08:48:09Z",
+      "read": true,
+      "body": "Prüfung 2019 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "B/Inbox",
+      "subject": "Jahresbericht 2020 – Köln 東京",
+      "id": "<mail-2019@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2020-03-05T12:17:26Z",
+      "received": "2020-03-05T12:18:09Z",
+      "read": false,
+      "body": "Prüfung 2020 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "B/Inbox",
+      "subject": "Jahresbericht 2021 – Köln 東京",
+      "id": null,
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2021-03-05T13:17:26Z",
+      "received": "2021-03-05T13:18:09Z",
+      "read": true,
+      "body": "Prüfung 2021 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "B/Inbox",
+      "subject": "Jahresbericht 2022 – Köln 東京",
+      "id": "<mail-2022@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2022-03-05T19:17:26Z",
+      "received": "2022-03-05T19:18:09Z",
+      "read": false,
+      "body": "Prüfung 2022 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "B/Sent",
+      "subject": "Jahresbericht 2023 – Köln 東京",
+      "id": "<mail-2023@example.org>",
+      "sender": "team@example.org",
+      "to": [
+        "alex@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2023-03-05T08:47:26Z",
+      "received": "2023-03-05T08:48:09Z",
+      "read": true,
+      "body": "Prüfung 2023 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "B/Sent",
+      "subject": "Jahresbericht 2024 – Köln 東京",
+      "id": "<mail-2024@example.org>",
+      "sender": "team@example.org",
+      "to": [
+        "alex@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2024-03-05T12:17:26Z",
+      "received": "2024-03-05T12:18:09Z",
+      "read": false,
+      "body": "Prüfung 2024 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "B/Archiv",
+      "subject": "Jahresbericht 2025 – Köln 東京",
+      "id": "<mail-2025@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2025-03-05T13:17:26Z",
+      "received": "2025-03-05T13:18:09Z",
+      "read": true,
+      "body": "Prüfung 2025 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    },
+    {
+      "folder": "B/Archiv",
+      "subject": "Jahresbericht 2026 – Köln 東京",
+      "id": "<mail-2026@example.org>",
+      "sender": "alex@example.org",
+      "to": [
+        "team@example.org",
+        "kim@example.org"
+      ],
+      "cc": [
+        "jo@example.org"
+      ],
+      "bcc": [
+        "marie@example.org"
+      ],
+      "sent": "2026-03-05T19:17:26Z",
+      "received": "2026-03-05T19:18:09Z",
+      "read": false,
+      "body": "Prüfung 2026 – fünf Grüße",
+      "html": "",
+      "attachments": []
+    }
+  ]
+}
